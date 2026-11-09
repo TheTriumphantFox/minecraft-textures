@@ -1,0 +1,28 @@
+# Built packs: rebuilt by the generators, shipped as GitHub Release assets
+*.zip
+pack/
+pack_*/
+one_piece_sample/hand_mobs/
+
+# Python
+__pycache__/
+
+# Review output and contact sheets (large; some show vanilla art side by side)
+review/*
+!review/*.md
+one_piece_sample/review/*
+!one_piece_sample/review/*.md
+review*.png
+sheet_grass.png
+wall_check.png
+tilecheck_top.png
+*compare*.png
+
+# Session scratch that embeds or decompiles Mojang assets
+session_tools/dump/
+session_tools/baked/
+session_tools/mob/*.png
+session_tools/*-preview.html
+one_piece_sample/none
+session_tools/van/
+session_tools/mob/van/

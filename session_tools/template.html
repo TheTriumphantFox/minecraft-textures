@@ -1,0 +1,476 @@
+<title>Minecraft Anime Pack Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+/* Layout: a stack of manga panels with square corners and heavy ink borders, the 3D scene as the opening panel. */
+:root {
+  --paper: #f3f8fb; --panel: #ffffff; --ink: #1c2740; --soft: #55617c; --rule: #1c2740;
+  --sakura: #d9356f; --sky: #bfe2f5; --pale: #e3eff6;
+  --display: "Dela Gothic One", "Arial Black", system-ui, sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+  --mono: "DotGothic16", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #111827; --panel: #1a2336; --ink: #eef3fa; --soft: #a6b2c9; --rule: #6d7c9b;
+  --sakura: #ff8db6; --sky: #27405c; --pale: #222e45; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #111827; --panel: #1a2336; --ink: #eef3fa; --soft: #a6b2c9; --rule: #6d7c9b;
+  --sakura: #ff8db6; --sky: #27405c; --pale: #222e45; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--body) }
+.wrap { max-width: 1120px; margin-inline: auto; display: grid; gap: clamp(36px, 6vw, 64px);
+  padding-block: clamp(24px, 4vw, 48px) 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.wrap > * { min-width: 0 }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.15; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem) }
+h2 { font-size: clamp(1.45rem, 3.2vw, 2rem) }
+h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35 }
+p { margin: 0 }
+code { font: 400 .94em var(--mono); overflow-wrap: anywhere }
+header { display: grid; gap: 12px }
+header p { max-width: 62ch; color: var(--soft) }
+.stack { display: grid; gap: 20px }
+.stack > p { max-width: 65ch; color: var(--soft) }
+
+/* the opening panel */
+.stage { display: grid; gap: 10px }
+.viewer { position: relative; border: 3px solid var(--rule); aspect-ratio: 16 / 9; min-height: 340px; max-height: 76vh; width: 100%; overflow: hidden;
+  background: linear-gradient(#6f9fff, #a9c9ff 62%, #d5e6ff); touch-action: pan-y; cursor: grab }
+.viewer:active { cursor: grabbing }
+.viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.nogl { position: absolute; left: 0; bottom: 0; margin: 0; padding: 4px 10px; background: #10203a; color: #fff; font-size: .9rem }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between }
+.group { display: flex; flex-wrap: wrap; gap: 0 }
+.group button { font: 400 .95rem var(--mono); color: var(--ink); background: var(--panel); border: 2px solid var(--rule); padding: 8px 14px; min-height: 40px; cursor: pointer; margin-left: -2px }
+.group button:first-child { margin-left: 0 }
+.group button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+button:focus-visible { outline: 3px solid var(--sakura); outline-offset: 2px; position: relative; z-index: 1 }
+.note { color: var(--soft); font-size: .92rem; max-width: 75ch }
+
+/* style rules */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 3px solid var(--rule); background: var(--panel) }
+.rule { padding: 20px; display: grid; gap: 10px; align-content: start; outline: 1px solid var(--rule); min-width: 0 }
+.rule p { color: var(--soft); font-size: .97rem }
+.swatches { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 40px }
+.swatches i { width: 34px; height: 34px; border: 1px solid var(--rule); display: block }
+.swatches img { width: 40px; height: 40px; border: 1px solid var(--rule); image-rendering: pixelated; display: block }
+.swatches .arrow { font-family: var(--mono); color: var(--soft); padding-inline: 4px }
+
+/* block by block */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 20px }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border: 3px solid var(--rule); background: var(--rule) }
+.pair img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; image-rendering: pixelated; background: #8fb6f2 }
+.pair img + img { image-rendering: auto }
+figcaption { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .92rem }
+figcaption code { color: var(--ink) }
+.legend { font: 400 .95rem var(--mono); color: var(--soft) }
+
+/* limits */
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px }
+.limits > div { display: grid; gap: 12px; align-content: start; min-width: 0 }
+.limits ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px }
+.limits li { padding-left: 16px; border-left: 3px solid var(--sakura); color: var(--soft) }
+.limits .plain li { border-left-color: var(--rule) }
+.limits li b { color: var(--ink); font-weight: 700 }
+
+.status { display: grid; gap: 8px; padding: 20px; background: var(--pale); border: 3px solid var(--rule) }
+.status p { max-width: 75ch }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Anime pack preview</h1>
+    <p>A working sample of a Minecraft 26.3 pack in a flat TV-anime style: 21 block textures at 128×128. Drag the scene to look around, then switch to Vanilla to compare the same build.</p>
+  </header>
+
+  <section class="stage" aria-label="3D scene">
+    <div class="viewer" id="viewer"><img id="poster" alt="The sample scene: a cottage, cherry trees and a pond on a block of terrain" hidden><p class="nogl" id="nogl" hidden>Still image: this browser couldn't start the 3D view.</p></div>
+    <div class="controls">
+      <div class="group" role="group" aria-label="Texture set">
+        <button id="set-anime" type="button" aria-pressed="true">Anime 128×</button>
+        <button id="set-vanilla" type="button" aria-pressed="false">Vanilla 16×</button>
+      </div>
+      <div class="group" id="cams" role="group" aria-label="Camera">
+        <button id="cam-full" type="button" aria-pressed="true">Full scene</button>
+        <button id="cam-cottage" type="button" aria-pressed="false">Cottage</button>
+        <button id="cam-tree" type="button" aria-pressed="false">Blossoms</button>
+        <button id="cam-ore" type="button" aria-pressed="false">Ore</button>
+      </div>
+    </div>
+    <p class="note">This is a browser render, not an in-game screenshot. It copies Minecraft's fixed face shading, corner shadows and biome tints, and shows nothing a plain resource pack couldn't do. The sky is a plain gradient.</p>
+  </section>
+
+  <section class="stack">
+    <h2>The four rules behind the look</h2>
+    <div class="rules">
+      <div class="rule">
+        <div class="swatches" aria-hidden="true"><i style="background:#c0c8d5"></i><i style="background:#9aa4b6"></i><i style="background:#78839a"></i><i style="background:#4c566c"></i></div>
+        <h3>Flat colour</h3>
+        <p>Each material gets three or four tones, with no noise or gradients. These are the cobblestone's tones.</p>
+      </div>
+      <div class="rule">
+        <div class="swatches" aria-hidden="true"><i style="background:#7e1420"></i><i style="background:#0f5f80"></i><i style="background:#3f2a1a"></i><i style="background:#1e6a3a"></i></div>
+        <h3>Coloured ink</h3>
+        <p>Lines are a dark shade of the material, never black. Poppy petals get deep red and diamonds get teal.</p>
+      </div>
+      <div class="rule">
+        <div class="swatches" aria-hidden="true"><img alt="" src="__BRICK__"></div>
+        <h3>One light source</h3>
+        <p>Every stone, brick and board has a hard highlight on its upper left and a hard shadow on its lower right.</p>
+      </div>
+      <div class="rule">
+        <div class="swatches" aria-hidden="true"><img alt="" src="__GRASS_RAW__"><span class="arrow">→</span><img alt="" src="__GRASS_TINT__"></div>
+        <h3>Grey where the game tints</h3>
+        <p>Grass, oak leaves and water stay grey in the file because the game colours them by biome. The brighter greens come from recoloured <code>grass.png</code> and <code>foliage.png</code> colormaps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Block by block</h2>
+    <p class="legend">Left: vanilla 16×16 · Right: anime 128×128</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="limits">
+    <div class="plain">
+      <h2>What a plain pack can do</h2>
+      <ul>
+        <li><b>Redraw any texture.</b> That covers blocks, items, mobs and the interface.</li>
+        <li><b>Animate.</b> The water here is a 32-frame strip that loops exactly.</li>
+        <li><b>Shift biome colours.</b> Overriding the colormaps recolours grass and leaves in every biome at once.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What would need a mod</h2>
+      <ul>
+        <li><b>Cel lighting and ink silhouettes.</b> Hard shadows across the terrain, or outlines around whole builds, take a shader mod.</li>
+        <li><b>Connected textures.</b> Outlines that disappear where matching blocks meet can't be done with a plain pack.</li>
+        <li><b>A painted anime sky.</b> You can replace the sun, moon and clouds, but a full painted sky takes a mod.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="status">
+    <h2>Where this sample stands</h2>
+    <p>It covers 21 of the 1,300 block textures in 26.3. Anything else you place stays vanilla, so a full world will look mixed until the rest are drawn. Its <code>pack.mcmeta</code> passes the game's own format check (format 97), but the pack hasn't been loaded in the game yet.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const TEX = __TEX__;
+const GALLERY = __GALLERY__;
+const POSTERS = __POSTERS__;
+
+// ---- gallery
+const tiles = document.getElementById('tiles');
+for (const g of GALLERY) {
+  const f = document.createElement('figure');
+  f.innerHTML = `<div class="pair"><img alt="${g.label}, vanilla" src="${g.vanilla}"><img alt="${g.label}, anime style" src="${g.anime}"></div>
+    <figcaption><span>${g.label}</span><code>${g.file}</code></figcaption>`;
+  tiles.append(f);
+}
+
+// ---- world
+const W = 30, H = 24, D = 30;
+const AIR=0,GRASS=1,DIRT=2,STONE=3,SAND=4,WATER=5,COBBLE=6,PLANKS=7,OAK=8,CHERRY=9,OAKLEAF=10,CHERRYLEAF=11,BRICKS=12,GLASS=13,DIAMOND=14,POPPY=15,DANDELION=16,TUFT=17;
+const world = new Uint8Array(W * H * D);
+const idx = (x, y, z) => x + z * W + y * W * D;
+const inb = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < W && y < H && z < D;
+const get = (x, y, z) => inb(x, y, z) ? world[idx(x, y, z)] : AIR;
+const set = (x, y, z, v) => { if (inb(x, y, z)) world[idx(x, y, z)] = v; };
+let seed = 20261104;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+const WATERY = 6, HOUSEY = 8;
+const heights = [];
+for (let x = 0; x < W; x++) { heights[x] = [];
+  for (let z = 0; z < D; z++) {
+    let h = 8 + Math.sin(x * .3 + 1) * 1.1 + Math.cos(z * .26) * .9 + Math.sin((x + z) * .17) * .5;
+    // flat pad for the cottage
+    const dh = Math.max(0, Math.abs(x - 16.5) - 5, Math.abs(z - 9) - 5);
+    h = dh < 3 ? HOUSEY + (h - HOUSEY) * dh / 3 : h;
+    // pond
+    const dp = Math.hypot((x - 9.5) / 6.2, (z - 21) / 4.8);
+    if (dp < 1.7) h = dp < 1 ? WATERY - 1 - Math.round((1 - dp) * 1.6) : dp < 1.22 ? WATERY : WATERY + (h - WATERY) * (dp - 1.22) / .48;
+    heights[x][z] = Math.round(h);
+  }
+}
+for (let x = 0; x < W; x++) for (let z = 0; z < D; z++) {
+  const h = heights[x][z];
+  const dp = Math.hypot((x - 9.5) / 6.2, (z - 21) / 4.8);
+  for (let y = 0; y <= h; y++) set(x, y, z, y < h - 3 ? STONE : y < h ? DIRT : GRASS);
+  if (dp < 1.3) { set(x, h, z, SAND); set(x, h - 1, z, SAND); }
+  for (let y = h + 1; y <= WATERY - 1 + 0; y++) if (dp < 1.05) set(x, y, z, WATER);
+  if (dp < 1.05) set(x, WATERY, z, heights[x][z] < WATERY ? WATER : SAND);
+}
+// rock outcrop with exposed ore
+for (let x = 21; x < W; x++) for (let z = 13; z < 21; z++) {
+  const r = Math.hypot((x - 25.5) / 4, (z - 17) / 3.6);
+  if (r > 1) continue;
+  const top = heights[x][z] + Math.round((1 - r) * 5.5);
+  for (let y = heights[x][z]; y <= top; y++) set(x, y, z, STONE);
+  if (rnd() < .22) set(x, top, z, COBBLE);
+}
+for (const [x, y, z] of [[26,11,15],[24,10,14],[27,10,20],[23,10,18],[29,5,17],[29,3,9],[29,2,24],[20,2,29],[6,1,29],[29,5,4]]) if (get(x, y, z) === STONE || y < 6) set(x, y, z, DIAMOND);
+for (let x = 22; x < W; x++) for (let z = 12; z < 22; z++) for (let y = 8; y < 15; y++) {
+  if (get(x, y, z) === STONE && get(x, y + 1, z) === AIR && (x + z * 3 + y * 5) % 11 === 0) set(x, y, z, DIAMOND);
+  if (get(x, y, z) === STONE && (get(x + 1, y, z) === AIR || get(x, y, z + 1) === AIR) && (x * 7 + z * 5 + y * 3) % 6 === 0) set(x, y, z, DIAMOND);
+}
+// cottage
+const hx0 = 12, hx1 = 21, hz0 = 6, hz1 = 12, base = HOUSEY;
+for (let x = hx0; x <= hx1; x++) for (let z = hz0; z <= hz1; z++) {
+  const edge = x === hx0 || x === hx1 || z === hz0 || z === hz1;
+  const corner = (x === hx0 || x === hx1) && (z === hz0 || z === hz1);
+  set(x, base, z, COBBLE);
+  for (let y = base + 1; y <= base + 3; y++) set(x, y, z, edge ? (corner ? OAK : PLANKS) : AIR);
+}
+for (const x of [14, 15, 18, 19]) { set(x, base + 2, hz1, GLASS); set(x, base + 2, hz0, GLASS); }
+for (const z of [8, 9, 10]) { set(hx1, base + 2, z, GLASS); set(hx0, base + 2, z, GLASS); }
+set(16, base + 1, hz1, AIR); set(16, base + 2, hz1, AIR); set(17, base + 1, hz1, AIR); set(17, base + 2, hz1, AIR);
+for (let i = 0; i <= 4; i++) {
+  const y = base + 4 + i;
+  for (let x = hx0 - 1; x <= hx1 + 1; x++) {
+    for (const z of [hz0 - 1 + i, hz1 + 1 - i]) set(x, y, z, BRICKS);
+  }
+  if (i < 4) for (let z = hz0 + i; z <= hz1 - i; z++) { set(hx0, y, z, PLANKS); set(hx1, y, z, PLANKS); }
+}
+// trees
+function canopy(cx, cy, cz, r, leaf) {
+  for (let x = cx - r - 1; x <= cx + r + 1; x++) for (let y = cy - r; y <= cy + r; y++) for (let z = cz - r - 1; z <= cz + r + 1; z++) {
+    const d = Math.hypot(x - cx, (y - cy) * 1.45, z - cz);
+    if (d <= r + (rnd() - .5) * .9 && get(x, y, z) === AIR) set(x, y, z, leaf);
+  }
+}
+function tree(x, z, trunk, log, leaf, r) {
+  const g = heights[x][z];
+  for (let y = g + 1; y <= g + trunk; y++) set(x, y, z, log);
+  canopy(x, g + trunk + 1, z, r, leaf);
+  canopy(x + 2, g + trunk, z - 1, r - 1, leaf);
+  canopy(x - 2, g + trunk, z + 1, r - 1, leaf);
+}
+tree(5, 9, 6, CHERRY, CHERRYLEAF, 4);
+tree(2, 16, 5, CHERRY, CHERRYLEAF, 3);
+tree(25, 5, 5, OAK, OAKLEAF, 3);
+tree(2, 26, 4, OAK, OAKLEAF, 2);
+// plants
+for (let x = 0; x < W; x++) for (let z = 0; z < D; z++) {
+  const h = heights[x][z];
+  if (get(x, h, z) !== GRASS || get(x, h + 1, z) !== AIR) continue;
+  const v = rnd();
+  set(x, h + 1, z, v < .035 ? POPPY : v < .07 ? DANDELION : v < .24 ? TUFT : AIR);
+}
+
+// ---- meshing
+const opaque = id => id !== AIR && id !== WATER && id !== OAKLEAF && id !== CHERRYLEAF && id !== GLASS && id !== POPPY && id !== DANDELION && id !== TUFT;
+const SHADE = { py: 1, ny: .5, pz: .8, nz: .8, px: .6, nx: .6 };
+const FACES = [
+  { k: 'py', n: [0, 1, 0],  v: [[0,1,1],[1,1,1],[1,1,0],[0,1,0]] },
+  { k: 'ny', n: [0,-1, 0],  v: [[0,0,0],[1,0,0],[1,0,1],[0,0,1]] },
+  { k: 'px', n: [1, 0, 0],  v: [[1,0,1],[1,0,0],[1,1,0],[1,1,1]] },
+  { k: 'nx', n: [-1,0, 0],  v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]] },
+  { k: 'pz', n: [0, 0, 1],  v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]] },
+  { k: 'nz', n: [0, 0,-1],  v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]] },
+];
+const UV = [[0,0],[1,0],[1,1],[0,1]];
+const skin = {
+  [GRASS]: f => f === 'py' ? 'grass_top' : f === 'ny' ? 'dirt' : 'grass_side',
+  [DIRT]: () => 'dirt', [STONE]: () => 'stone', [SAND]: () => 'sand', [COBBLE]: () => 'cobblestone', [PLANKS]: () => 'oak_planks',
+  [OAK]: f => f === 'py' || f === 'ny' ? 'oak_log_top' : 'oak_log',
+  [CHERRY]: f => f === 'py' || f === 'ny' ? 'cherry_log_top' : 'cherry_log',
+  [OAKLEAF]: () => 'oak_leaves', [CHERRYLEAF]: () => 'cherry_leaves', [BRICKS]: () => 'bricks', [GLASS]: () => 'glass',
+  [DIAMOND]: () => 'diamond_ore', [WATER]: () => 'water_still',
+  [POPPY]: () => 'poppy', [DANDELION]: () => 'dandelion', [TUFT]: () => 'short_grass',
+};
+const bins = {};
+const bin = key => bins[key] || (bins[key] = { pos: [], uv: [], col: [], ind: [] });
+function quad(key, vs, uvs, cols, flip) {
+  const b = bin(key), i = b.pos.length / 3;
+  vs.forEach(v => b.pos.push(...v));
+  uvs.forEach(u => b.uv.push(...u));
+  cols.forEach(c => b.col.push(c, c, c));
+  if (flip) b.ind.push(i + 1, i + 2, i + 3, i + 1, i + 3, i);
+  else b.ind.push(i, i + 1, i + 2, i, i + 2, i + 3);
+}
+const AO = [.52, .68, .84, 1];
+function vertexAO(x, y, z, face, v) {
+  const a = face.n.findIndex(c => c !== 0);
+  const [t1, t2] = [0, 1, 2].filter(i => i !== a);
+  const p = [x + face.n[0], y + face.n[1], z + face.n[2]];
+  const s1 = p.slice(), s2 = p.slice();
+  s1[t1] += v[t1] ? 1 : -1;
+  s2[t2] += v[t2] ? 1 : -1;
+  const c = s1.slice(); c[t2] += v[t2] ? 1 : -1;
+  const o1 = opaque(get(...s1)), o2 = opaque(get(...s2)), oc = opaque(get(...c));
+  return AO[o1 && o2 ? 0 : 3 - (o1 + o2 + oc)];
+}
+const WATER_TOP = .89;
+for (let y = 0; y < H; y++) for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) {
+  const id = get(x, y, z);
+  if (id === AIR) continue;
+  if (id === POPPY || id === DANDELION || id === TUFT) {
+    const m = .15, key = skin[id]();
+    const s = 1 - m;
+    quad(key, [[x+m,y,z+m],[x+s,y,z+s],[x+s,y+1,z+s],[x+m,y+1,z+m]], UV, [1,1,1,1]);
+    quad(key, [[x+m,y,z+s],[x+s,y,z+m],[x+s,y+1,z+m],[x+m,y+1,z+s]], UV, [1,1,1,1]);
+    continue;
+  }
+  for (const face of FACES) {
+    const nb = get(x + face.n[0], y + face.n[1], z + face.n[2]);
+    if (opaque(nb)) continue;
+    if (id === GLASS && nb === GLASS) continue;
+    if (id === WATER && (nb === WATER || face.k === 'ny')) continue;
+    if (opaque(id) === false && id !== WATER && nb === id && (id === GLASS)) continue;
+    const key = skin[id](face.k);
+    const top = id === WATER && get(x, y + 1, z) !== WATER ? WATER_TOP : 1;
+    const vs = face.v.map(v => [x + v[0], y + (v[1] ? top : 0), z + v[2]]);
+    const ao = face.v.map(v => vertexAO(x, y, z, face, v));
+    const cols = ao.map(a => a * SHADE[face.k]);
+    quad(key, vs, UV, cols, ao[0] + ao[2] < ao[1] + ao[3]);
+  }
+}
+
+// ---- render
+const viewer = document.getElementById('viewer');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+} catch (e) {
+  const poster = document.getElementById('poster');
+  const show = name => {
+    poster.src = POSTERS[name];
+    document.getElementById('set-anime').setAttribute('aria-pressed', name === 'anime');
+    document.getElementById('set-vanilla').setAttribute('aria-pressed', name === 'vanilla');
+  };
+  poster.hidden = false;
+  document.getElementById('nogl').hidden = false;
+  document.getElementById('cams').hidden = true;
+  document.getElementById('set-anime').addEventListener('click', () => show('anime'));
+  document.getElementById('set-vanilla').addEventListener('click', () => show('vanilla'));
+  show(location.hash.includes('vanilla') ? 'vanilla' : 'anime');
+}
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  viewer.append(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 16 / 9, .1, 300);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.enableZoom = false; // the wheel keeps scrolling the page; the camera buttons handle close-ups
+  controls.maxPolarAngle = Math.PI * .56;
+  controls.autoRotate = !reduce;
+  controls.autoRotateSpeed = .55;
+  renderer.domElement.style.touchAction = 'pan-y';
+
+  const loader = new THREE.TextureLoader();
+  const load = (uri, frames, cut) => {
+    const t = loader.load(uri, () => { needsDraw = true; });
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = frames ? THREE.NearestFilter : THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps = !frames;
+    t.premultiplyAlpha = !!cut; // keeps colour hidden under transparent pixels out of the mipmaps
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    if (frames) { t.repeat.set(1, 1 / frames); t.userData = { frames }; }
+    return t;
+  };
+  let needsDraw = true;
+  const sets = { anime: {}, vanilla: {} };
+  const FRAMES = { water_still: 32 };
+  const CUT = { oak_leaves: 1, cherry_leaves: 1, glass: 1, poppy: 1, dandelion: 1, short_grass: 1 };
+  const mats = {};
+  for (const key of Object.keys(bins)) {
+    sets.anime[key] = load(TEX.anime[key], FRAMES[key], CUT[key]);
+    sets.vanilla[key] = load(TEX.vanilla[key], FRAMES[key], CUT[key]);
+    const m = new THREE.MeshBasicMaterial({ map: sets.anime[key], vertexColors: true });
+    if (CUT[key]) {
+      m.alphaTest = .4; m.side = THREE.DoubleSide;
+      m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb /= max(diffuseColor.a, .001);').replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n diffuseColor.a = 1.0;'); };
+    }
+    if (key === 'water_still') { m.transparent = true; m.depthWrite = false; }
+    mats[key] = m;
+    const b = bins[key], g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(b.col, 3));
+    g.setIndex(b.ind);
+    const mesh = new THREE.Mesh(g, m);
+    if (key === 'water_still') mesh.renderOrder = 2;
+    scene.add(mesh);
+  }
+
+  const VIEWS = {
+    full:    { target: [15, 8.5, 15],   pos: [47, 31, 53] },
+    cottage: { target: [16.5, 11, 12],  pos: [21.5, 13.5, 27] },
+    tree:    { target: [6, 15, 11],     pos: [-5, 12, 25] },
+    ore:     { target: [25, 11, 20],    pos: [33, 14, 33] },
+  };
+  const camButtons = { full: 'cam-full', cottage: 'cam-cottage', tree: 'cam-tree', ore: 'cam-ore' };
+  let anim = null;
+  function goto(name, instant) {
+    const v = VIEWS[name];
+    for (const [k, id] of Object.entries(camButtons)) document.getElementById(id).setAttribute('aria-pressed', k === name);
+    controls.autoRotate = !reduce && name === 'full';
+    if (instant || reduce) {
+      controls.target.set(...v.target); camera.position.set(...v.pos); controls.update(); return;
+    }
+    anim = { t: 0, from: camera.position.clone(), fromT: controls.target.clone(), to: new THREE.Vector3(...v.pos), toT: new THREE.Vector3(...v.target) };
+  }
+  for (const [k, id] of Object.entries(camButtons)) document.getElementById(id).addEventListener('click', () => goto(k));
+  goto('full', true);
+  renderer.domElement.addEventListener('pointerdown', () => { anim = null; controls.autoRotate = false; });
+
+  function useSet(name) {
+    for (const key of Object.keys(mats)) mats[key].map = sets[name][key];
+    document.getElementById('set-anime').setAttribute('aria-pressed', name === 'anime');
+    document.getElementById('set-vanilla').setAttribute('aria-pressed', name === 'vanilla');
+  }
+  document.getElementById('set-anime').addEventListener('click', () => useSet('anime'));
+  document.getElementById('set-vanilla').addEventListener('click', () => useSet('vanilla'));
+  // lets a static capture pick a view: #vanilla, #cottage, #vanilla-cottage
+  const hash = location.hash.slice(1).split('-');
+  if (hash.includes('vanilla')) useSet('vanilla');
+  for (const k of hash) if (VIEWS[k]) goto(k, true);
+
+  function resize() {
+    const w = viewer.clientWidth, h = viewer.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w / h < 1.2 ? 52 : 38;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(viewer);
+  resize();
+
+  const clock = new THREE.Clock();
+  function frame() {
+    requestAnimationFrame(frame);
+    const dt = clock.getDelta();
+    if (anim) {
+      anim.t = Math.min(1, anim.t + dt / 1.1);
+      const e = anim.t * anim.t * (3 - 2 * anim.t);
+      camera.position.lerpVectors(anim.from, anim.to, e);
+      controls.target.lerpVectors(anim.fromT, anim.toT, e);
+      if (anim.t === 1) anim = null;
+    }
+    const water = mats.water_still && mats.water_still.map;
+    if (water && !reduce) {
+      const n = water.userData.frames;
+      const k = Math.floor(clock.elapsedTime * 10) % n; // frametime 2 = 10 frames a second
+      water.offset.y = 1 - (k + 1) / n;
+    } else if (water) {
+      water.offset.y = 1 - 1 / water.userData.frames;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  frame();
+}
+</script>
