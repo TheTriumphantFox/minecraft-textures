@@ -115,30 +115,39 @@ def seed_of(name):
 
 
 # ---------------------------------------------------------------- new family recipes
-def ore(name, seed, arr=None):
-    """The stone family's face with gems in it: stone_canvas plus four gems and a star,
-    the gems coloured from the most saturated pixels of the vanilla ore."""
-    arr = vanilla(name) if arr is None else arr
-    pix = arr[..., :3][arr[..., 3] > 0].astype(np.float32)
-    mx, mn = pix.max(1), pix.min(1)
-    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)
-    lum = pix @ np.array([.299, .587, .114])
-    n = len(pix)
-    stone = np.median(pix[np.argsort(sat)[:int(.6 * n)]], axis=0)
-    greyish = grey_mode(pix, name in TINTED)
-    p = palette_of(stone, greyish)
-    im = gp.stone_canvas(seed=seed, pal={"base": p["base"], "lo": p["lo"], "hi": p["hi"]}, ink=p["ink"])
-    d = ImageDraw.Draw(im)
+# Ore gem colours (base, light, dark), picked by eye on 2026-12-02 so every ore reads as itself
+# and no two look alike. Taking them from vanilla's most saturated pixels went wrong wherever an
+# ore has two colours or the rock is the colourful part: copper's orange and teal averaged to
+# olive, coal fell back to its lightest (grey) pixels, nether quartz and nether gold took the
+# netherrack's red. Deepslate and nether ores use the same gems as the stone ones.
+ORE_GEMS = {"coal": ("2f2f36", "77777f", "111114"), "iron": ("e2b493", "fae4d2", "a5775a"),
+            "copper": ("e8743a", "ffc49c", "a3421d"), "gold": ("fcd535", "fff6b4", "c48a0c"),
+            "redstone": ("e3261f", "ff9c8c", "8c0e0e"), "emerald": ("19c24a", "a6f5bc", "0b7a2c"),
+            "lapis": ("1f52c4", "8fb0f2", "0f2c78"), "diamond": ("24dcef", "cbfff9", "0b92c4"),
+            "quartz": ("eee7da", "ffffff", "b9ab96")}
+ORE_PATINA = ("43b393", "b4f0dc", "1f7a60")  # copper's teal-green patina, on its two small gems
 
-    gemc = pix[np.argsort(sat)[-int(.15 * n):]].mean(0)
-    h, s, v = colorsys.rgb_to_hsv(*(gemc / 255))
-    if s < .12:  # coal and iron-like greys: colour from the lightest pixels instead
-        gemc = pix[np.argsort(lum)[-int(.15 * n):]].mean(0)
-    base = tuple(int(round(v)) for v in gemc)
-    light = mix(base, (255, 255, 255), .6)
-    dark = tuple(round(x * .6) for x in base)
+
+def ore(name, seed, arr=None):
+    """The rock's face with gems in it: stone_canvas plus four gems and a star, the gems in the
+    ore's colours from ORE_GEMS. Stone ores sit on the pack's own hand-drawn stone, so they match
+    the stone around them; deepslate and nether ores keep the face derived from vanilla, which
+    already matches their rock."""
+    kind = name.removeprefix("deepslate_").removeprefix("nether_").removesuffix("_ore")
+    if name.startswith(("deepslate_", "nether_")):
+        arr = vanilla(name) if arr is None else arr
+        pix = arr[..., :3][arr[..., 3] > 0].astype(np.float32)
+        mx, mn = pix.max(1), pix.min(1)
+        sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)
+        stone = np.median(pix[np.argsort(sat)[:int(.6 * len(pix))]], axis=0)
+        p = palette_of(stone, grey_mode(pix, name in TINTED))
+        im = gp.stone_canvas(seed=seed, pal={"base": p["base"], "lo": p["lo"], "hi": p["hi"]}, ink=p["ink"])
+    else:
+        im = gp.stone_canvas(seed=seed)
+    d = ImageDraw.Draw(im)
     rng = random.Random(seed)
-    for cx, cy, r in ((.27, .3, .13), (.72, .34, .1), (.34, .74, .1), (.73, .75, .135)):
+    for i, (cx, cy, r) in enumerate(((.27, .3, .13), (.72, .34, .1), (.34, .74, .1), (.73, .75, .135))):
+        base, light, dark = map(rgb, ORE_PATINA if kind == "copper" and i in (1, 2) else ORE_GEMS[kind])
         gem(d, rng, cx * C, cy * C, r * C, INK, base, light, dark)
     x, y, r = .21 * C, .22 * C, .1 * C  # one white star, as in diamond_ore
     w = r * .14
