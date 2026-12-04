@@ -432,13 +432,20 @@ def arrow_on(a, tail, tip, head=None, fletch=None, shaft=None, w=2.8):
     t.cel(head[1], 3).ink(3.6)
 
 
+def vanilla_facing(im):
+    """Turn a drawn bow or crossbow a quarter turn counter-clockwise. They are drawn facing the top
+    right; vanilla's face the top left (bow arc in the upper left, crossbow stock from the bottom
+    right), and the game's hand pose is set for that, so unturned they sit 90 degrees off in the hand."""
+    return im.transpose(Image.Transpose.ROTATE_90)
+
+
 def bow(state=None):
     a = Art()
     pull = {None: 0, 0: 10, 1: 16, 2: 24}[state]
     mid = bow_limb(a, pull)
     if state is not None:
         arrow_on(a, mid, (mid[0] + 72, mid[1] - 72))
-    return a.finish()
+    return vanilla_facing(a.finish())
 
 
 def crossbow(state):
@@ -460,7 +467,7 @@ def crossbow(state):
         a.shape([P(1.1), P(.82, -9), P(.82, 9)], WHITE).cel(rgb("c9c9c9"), 2).ink(4)
     grip = a.blob([(70, 40), (86, 32), (98, 44), (84, 58)], rgb("565a62"), shift=3)
     grip.ink(4.5)
-    return a.finish()
+    return vanilla_facing(a.finish())
 
 
 def fishing_rod(cast=False):

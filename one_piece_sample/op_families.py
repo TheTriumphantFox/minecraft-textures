@@ -228,10 +228,61 @@ def powder(seed, p):
     return finish(im)
 
 
+# ---------------------------------------------------------------- bedrock
+# Bedrock went through stone_canvas like deepslate, and with both palettes taken from grey vanilla
+# art the two came out as near twins (hm, 2026-12-04). It gets its own recipe: a near-black base
+# packed with hard, jagged shards, each ringed in ink, so it reads as unbreakable fractured rock
+# next to deepslate's soft mid-grey blobs. Colours picked by eye, pure grey because
+# check_pack holds grey vanilla art to grey.
+BEDROCK = {"base": rgb("202020"), "slab": rgb("4b4b4b"), "slab_lo": rgb("373737"),
+           "chip": rgb("8e8e8e"), "chip_lo": rgb("6c6c6c"), "glint": rgb("cccccc"), "ink": rgb("0a0a0a")}
+
+
+def shard(rng, x, y, r, n):
+    """A jagged rock shard: n corners at uneven radii, not smoothed, so its edges stay sharp."""
+    rot = rng.uniform(0, math.tau)
+    return [(x + math.cos(rot + math.tau * (i + rng.uniform(-.25, .25)) / n) * r * rng.uniform(.6, 1.15),
+             y + math.sin(rot + math.tau * (i + rng.uniform(-.25, .25)) / n) * r * rng.uniform(.6, 1.15))
+            for i in range(n)]
+
+
+def grow(pts, f):
+    """The same shard scaled about its centre: drawn first in ink, it becomes the shard's outline."""
+    cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
+    return [(cx + (x - cx) * f, cy + (y - cy) * f) for x, y in pts]
+
+
+def bedrock(seed):
+    c = BEDROCK
+    rng = random.Random(seed)
+    im = canvas(c["base"])
+    d = ImageDraw.Draw(im)
+    for x, y in jittered(rng, 4, .3):  # big dark slabs, with a shaded lower lip for depth
+        pts = shard(rng, x, y, C * rng.uniform(.1, .14), rng.choice((5, 6)))
+        poly(d, grow(pts, 1.12), c["ink"])
+        poly(d, pts, c["slab_lo"])
+        poly(d, grow(pts, .78), c["slab"])
+    for x, y in jittered(rng, 3, .4):  # pale chips between them, the high-contrast bit vanilla has
+        pts = shard(rng, x + C / 6, y + C / 6, C * rng.uniform(.065, .095), rng.choice((4, 5)))
+        poly(d, grow(pts, 1.25), c["ink"])
+        poly(d, pts, c["chip_lo"])
+        poly(d, [(px - C * .008, py - C * .008) for px, py in grow(pts, .7)], c["chip"])
+        poly(d, grow(pts, .25), c["glint"])
+    for _ in range(4):  # deep cracks
+        x, y, a = rng.uniform(0, C), rng.uniform(0, C), rng.uniform(0, math.tau)
+        gp.brush(d, gp.crack(rng, x, y, a, 4, C * .06), gp.THICK * 1.3, c["ink"])
+    return finish(im)
+
+
+OWN = {"bedrock": bedrock}  # blocks with a recipe of their own, ahead of the family table
+
+
 # ---------------------------------------------------------------- dispatch
 def render(name, recipe, seed=None):
     """One family texture at 128 px, drawn by gen_onepiece's recipes with this palette."""
     seed = seed_of(name) if seed is None else seed
+    if name in OWN:
+        return quiet_seam(OWN[name](seed))
     p = pal(name)
     if recipe == "planks":
         return quiet_seam(gp.planks(seed=seed, tones=triad(p)))
