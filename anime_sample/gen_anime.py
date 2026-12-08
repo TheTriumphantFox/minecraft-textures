@@ -29,8 +29,8 @@ HERE = Path(__file__).resolve().parent
 PACK = HERE / "pack"
 BLOCK = PACK / "assets/minecraft/textures/block"
 COLORMAP = PACK / "assets/minecraft/textures/colormap"
-JAR = Path.home() / ".minecraft/versions/26.3/26.3.jar"
-FORMAT = 97  # resource_major in 26.3's version.json
+JAR = Path.home() / "Projects/minecraft-reference/26.4/client.jar"
+FORMAT = 104  # resource_major in 26.4's version.json (26.3 was 97)
 
 
 def rgb(h):

@@ -1,5 +1,5 @@
 """
-gen_op.py -- build the whole One Piece style pack: every texture in Minecraft 26.3 that a
+gen_op.py -- build the whole One Piece style pack: every texture in Minecraft 26.4 that a
 style pack may redraw. Blocks, items, mobs and the interface.
 
 Three routes, recorded in op_routes.json as `<category>/<path>` -> hand | family | filter:

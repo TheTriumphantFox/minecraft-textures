@@ -1527,6 +1527,43 @@ def snowball():
     return a.finish()
 
 
+ICE, ICE_LO, ICE_HI = rgb("b4d4ff"), rgb("6a8ee0"), rgb("e8f4ff")
+
+
+def ice_ball():
+    """26.4: a packed ball of ice, faceted where the snowball is round."""
+    a = Art()
+    s = a.blob(disc(64, 66, 48, n=9), ICE, ICE_LO, 9)
+    s.paint([(38, 46), (66, 28), (82, 54), (54, 66)], ICE_HI, smooth=False)
+    s.line([(66, 28), (82, 54), (106, 66)], 2.6, ICE_LO, smooth=False)
+    s.line([(82, 54), (64, 98)], 2.6, ICE_LO, smooth=False)
+    s.gloss(36, 54, 12, -.9, 4.5, WHITE)
+    s.ink(6)
+    return a.finish()
+
+
+def icicle():
+    """26.4: one icicle hanging point down, dark on its right face like the amethyst shard."""
+    a = Art()
+    s = a.shape([(40, 8), (88, 8), (80, 40), (74, 76), (64, 122), (54, 80), (48, 42)], ICE)
+    s.paint([(64, 8), (88, 8), (80, 40), (74, 76), (64, 122), (64, 60)], ICE_LO, smooth=False)
+    s.line([(52, 16), (58, 66)], 3.2, ICE_HI)
+    s.line([(40, 8), (88, 8)], 3.4, ICE_HI, taper=False, smooth=False)
+    s.ink(5.5)
+    return a.finish()
+
+
+def ice_crystal():
+    """26.4: a cluster of three ice spikes, the tall one in front."""
+    a = Art()
+    for base, tip, w in ((34, (24, 46), 18), (96, (106, 40), 18), (64, (64, 8), 22)):
+        s = a.shape([(base - w, 120), tip, (base + w, 120)], ICE)
+        s.paint([tip, (base + w, 120), (base, 120)], ICE_LO, smooth=False)
+        s.line([(tip[0] - 2, tip[1] + 12), (base - w * .45, 112)], 2.8, ICE_HI)
+        s.ink(5)
+    return a.finish()
+
+
 def pig_egg():
     a = Art()
     egg_ = a.shape(curve([(64, 6), (92, 24), (110, 60), (104, 98), (82, 120), (46, 120), (24, 98), (18, 60), (36, 24)]), rgb("ffa3b0"))
@@ -1632,6 +1669,7 @@ def build():
         "ender_pearl": lambda: orb(rgb("1f8f88"), rgb("23c2b0"), rgb("0f4a4a")),
         "ender_eye": lambda: orb(rgb("3f8f4a"), rgb("8ad05a"), rgb("d8f07a"), rgb("15110f")),
         "blaze_rod": blaze_rod, "blaze_powder": blaze_powder, "egg": egg, "snowball": snowball, "pig_spawn_egg": pig_egg,
+        "ice_ball": ice_ball, "icicle": icicle, "ice_crystal": ice_crystal,
     })
     from gen_items_more import extra
     items.update(extra())

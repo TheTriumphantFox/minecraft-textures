@@ -25,7 +25,7 @@ from gen_items import CLEAR, INK, WHITE, Art, Shape, curve, dark, disc, grey, pa
 
 HERE = Path(__file__).resolve().parent
 TILES = HERE / "pack/assets/minecraft/textures/block"
-JAR = Path.home() / "Projects/minecraft-reference/26.3/client.jar"
+JAR = Path.home() / "Projects/minecraft-reference/26.4/client.jar"
 IRON = (rgb("cfd8e0"), rgb("8d9bab"), WHITE)
 BRASS = rgb("f2b632")
 GLOW = rgb("ffd23a")
@@ -595,6 +595,14 @@ def jukebox(face):
         return speaker(rgb("8a4a2a"))[0].finish()
     a, s = plank_board("spruce_planks")
     p = panel(a, 12, 12, 116, 116, rgb("8a4a2a"), r=5, hi=rgb("c0784a"))
+    if face == "bottom":  # 26.4 gave the jukebox its own bottom: a dark grille where the top has the slot
+        g = a.shape(rr(30, 30, 98, 98, 6), rgb("2a140a"))
+        for y in range(40, 98, 14):
+            for x in range(40, 98, 14):
+                g.paint(disc(x, y, 3.6, n=8), rgb("5a2e18"), smooth=False)
+        g.ink(5)
+        rivets(p, [(22, 22), (106, 22), (22, 106), (106, 106)], BRASS, 3)
+        return a.finish()
     a.shape(rr(50, 26, 78, 102, 8), rgb("15110f")).ink(5)
     rivets(p, [(22, 22), (106, 22), (22, 106), (106, 106)], BRASS, 3)
     return a.finish()
@@ -1043,7 +1051,7 @@ def build():
         "tnt_side": lambda: tnt("side"), "tnt_top": lambda: tnt("top"), "tnt_bottom": lambda: tnt("bottom"),
         "observer_front": lambda: observer("front"), "observer_back": lambda: observer("back"), "observer_back_on": lambda: observer("back_on"),
         "observer_side": lambda: observer("side"), "observer_top": lambda: observer("top"),
-        "note_block": note_block, "jukebox_side": lambda: jukebox("side"), "jukebox_top": lambda: jukebox("top"),
+        "note_block": note_block, "jukebox_side": lambda: jukebox("side"), "jukebox_top": lambda: jukebox("top"), "jukebox_bottom": lambda: jukebox("bottom"),
         "barrel_side": lambda: barrel("side"), "barrel_top": lambda: barrel("top"), "barrel_top_open": lambda: barrel("top_open"), "barrel_bottom": lambda: barrel("bottom"),
         "loom_front": lambda: loom("front"), "loom_side": lambda: loom("side"), "loom_top": lambda: loom("top"), "loom_bottom": lambda: loom("bottom"),
         "cartography_table_side1": lambda: cartography("side1"), "cartography_table_side2": lambda: cartography("side2"),

@@ -555,6 +555,22 @@
 "bricks",
 "match"
 ],
+"brittle_ice_0": [
+"ice",
+"match"
+],
+"brittle_ice_1": [
+"ice",
+"match"
+],
+"brittle_ice_2": [
+"ice",
+"match"
+],
+"brittle_ice_3": [
+"ice",
+"match"
+],
 "brown_bed_foot_east": [
 "bed",
 "remaster"
@@ -684,6 +700,14 @@
 "remaster"
 ],
 "calcite": [
+"rock",
+"match"
+],
+"calcite_pillar_side": [
+"rock",
+"match"
+],
+"calcite_pillar_top": [
 "rock",
 "match"
 ],
@@ -883,6 +907,10 @@
 "bricks",
 "remaster"
 ],
+"chiseled_packed_ice": [
+"ice",
+"remaster"
+],
 "chiseled_polished_blackstone": [
 "polished",
 "remaster"
@@ -905,6 +933,10 @@
 ],
 "chiseled_sandstone": [
 "sed",
+"remaster"
+],
+"chiseled_soulshale": [
+"bricks",
 "remaster"
 ],
 "chiseled_stone_bricks": [
@@ -2279,6 +2311,38 @@
 "ice",
 "match"
 ],
+"ice_crystal": [
+"ice",
+"remaster"
+],
+"icicle_base": [
+"ice",
+"remaster"
+],
+"icicle_frustum": [
+"ice",
+"remaster"
+],
+"icicle_middle": [
+"ice",
+"remaster"
+],
+"icicle_side": [
+"ice",
+"remaster"
+],
+"icicle_tip": [
+"ice",
+"remaster"
+],
+"icicle_tip_merge": [
+"ice",
+"remaster"
+],
+"icicle_top": [
+"ice",
+"remaster"
+],
 "iron_bars": [
 "bars",
 "remaster"
@@ -2328,6 +2392,10 @@
 "remaster"
 ],
 "jigsaw_top": [
+"machine",
+"remaster"
+],
+"jukebox_bottom": [
 "machine",
 "remaster"
 ],
@@ -3167,6 +3235,10 @@
 "ice",
 "match"
 ],
+"packed_ice_bricks": [
+"bricks",
+"match"
+],
 "packed_mud": [
 "sediment",
 "match"
@@ -3457,6 +3529,18 @@
 ],
 "polished_blackstone_bricks": [
 "bricks",
+"match"
+],
+"polished_calcite": [
+"rock",
+"match"
+],
+"polished_calcite_bricks": [
+"bricks",
+"match"
+],
+"polished_calcite_slab_side": [
+"rock",
 "match"
 ],
 "polished_cinnabar": [
@@ -4249,6 +4333,10 @@
 ],
 "snow": [
 "sediment",
+"match"
+],
+"snow_bricks": [
+"bricks",
 "match"
 ],
 "soul_campfire_fire": [

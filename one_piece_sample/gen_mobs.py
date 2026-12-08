@@ -631,7 +631,7 @@ def chopper_baby(rel):
     import io
     import zipfile
     s = Sheet(16, 16, 16)
-    jar = Path.home() / ".minecraft/versions/26.3/26.3.jar"
+    jar = Path.home() / "Projects/minecraft-reference/26.4/client.jar"
     with zipfile.ZipFile(jar) as z:
         v = Image.open(io.BytesIO(z.read("assets/minecraft/textures/entity/chicken/chicken_temperate_baby.png"))).convert("RGBA")
     # legs and wings: vanilla's shapes, recoloured

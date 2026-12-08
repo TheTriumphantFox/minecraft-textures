@@ -616,6 +616,7 @@ EGGS = {
     "happy_ghast": ("f8f4ec", "white", None, [("tent", "dfdbd0")], [("spots", "ffd0d8"), ("mouth", B)]),
     "hoglin": ("b87a64", "dot", None, [("horns", "e8dcc0")], [("brow", "5a3028"), ("snout", "e0a890"), ("tusks", "fff3d6")]),
     "horse": ("9a6438", "dot", None, [("ears", "6d4424")], [("nose", "f4f0e4"), ("snout", "c49a70")]),
+    "frostbite": ("7ab4c4", "hollow", "e8f8ff", [], [("hood", "3f6a80"), ("crack", "dff4ff"), ("mouth", B)]),
     "husk": ("b8a070", "hollow", "2a1f12", [], [("hood", "8a7650"), ("mouth", B)]),
     "iron_golem": ("cfd0c8", "angry", "b0241c", [], [("brow", "8a8c84"), ("crack", "6a8a4a"), ("nose", "a8a89e")]),
     "llama": ("efe4c8", "dot", None, [("long", "d8c8a0")], [("snout", "fff8e8")]),
@@ -1643,7 +1644,7 @@ TEMPLATES = {
     "wayfinder": ("9a7a58", "fff0c0"), "wild": ("4a7a4a", "c8f07a"),
 }
 DISCS = {"13": "e8dc4a", "5": "1f6a70", "blocks": "e8501f", "bounce": "c8d0d8", "cat": "6acd3a", "chirp": "d8352a", "creator": "e8e0a0",
-         "creator_music_box": "e0a040", "far": "9acd3a", "lava_chicken": "ff8a1f", "mall": "8a5ad8", "mellohi": "d860c8", "otherside": "3fb8d8",
+         "creator_music_box": "e0a040", "far": "9acd3a", "flurry": "4a6ad8", "lava_chicken": "ff8a1f", "mall": "8a5ad8", "mellohi": "d860c8", "otherside": "3fb8d8",
          "pigstep": "c8703a", "precipice": "c86a4a", "relic": "4fc0b0", "stal": "8a8a8a", "strad": "f4f4f4", "tears": "4a8ad8", "wait": "4a70d8",
          "ward": "2f8a4a"}
 EXPLORER = ("abandoned_camp", "buried_ancient_city", "buried_mineshaft", "buried_treasure", "buried_trial_chambers", "desert_pyramid",

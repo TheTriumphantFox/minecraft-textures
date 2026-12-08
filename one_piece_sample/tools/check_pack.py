@@ -25,7 +25,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent.parent
 TEX = HERE / "pack/assets/minecraft/textures"
-JAR = Path.home() / ".minecraft/versions/26.3/26.3.jar"
+JAR = Path.home() / "Projects/minecraft-reference/26.4/client.jar"
 PREFIX = "assets/minecraft/textures/"
 SCALE = {"block": 8, "item": 8, "entity": 4, "particle": 4, "painting": 4, "mob_effect": 4, "gui": 4, "environment": 4}
 # drawn scale: these keep vanilla's file, because the game reads their pixels as data or layout

@@ -6,9 +6,9 @@ Everything is seeded, so a rebuild gives the same pack byte for byte.
 | Pack | Style | Minecraft | Download |
 |---|---|---|---|
 | **Photoreal-256** | Procedural, physically plausible materials at 256 px; all 1,302 block textures | 26.3 (formats 75 to 97, also covers 1.21.11 names) | `Photoreal-256.zip` |
-| **One Piece style, full** | Hand-drawn items, doors, machines, HUD icons and moon at 128 px; the rest ink-filtered | 26.3 (format 97) | `OnePiece-Style-Full-128.zip` |
+| **One Piece style, full** | Hand-drawn items, doors, machines, HUD icons and moon at 128 px; the rest ink-filtered | 26.4 (format 104) | `OnePiece-Style-Full-128.zip` |
 | **One Piece style, 1.21.1** | The same art rebuilt for the older texture layout, toned down | 1.21 / 1.21.1 (format 34) | `OnePiece-Style-Full-128-1.21.1.zip` |
-| **Anime sample** | Flat cel-shaded colour with coloured ink lines; 21 block textures | 26.3 (format 97) | `Anime-Sample-128.zip` |
+| **Anime sample** | Flat cel-shaded colour with coloured ink lines; 21 block textures | 26.3 (format 97; a rebuild now targets 26.4, format 104, through `gen_anime.py`) | `Anime-Sample-128.zip` |
 
 The built zips are on the [Releases page](../../releases). Drop one into `.minecraft/resourcepacks/`
 and enable it under Options, Resource Packs.
@@ -33,7 +33,7 @@ Status: none of the packs has been confirmed in-game yet. They pass the 26.3 cli
 | `gen_blocks.py` | Doors, trapdoors, full-cube machines, hearts, armor and food icons, the moon; `--install` writes `hand_mobs/` |
 | `gen_mobs.py` | The cow and chicken skins (reindeer cow, Chopper chicken) into `hand_mobs/entity/` |
 | `op_families.py`, `op_filter.py` | The palette-family routing table and the ink filter for everything not hand-drawn |
-| `gen_op.py` | Builds the full 26.3 pack: `pack/`, `op_routes.json`, `review/` and the zip |
+| `gen_op.py` | Builds the full 26.4 pack: `pack/`, `op_routes.json`, `review/` and the zip |
 | `gen_op_1211.py` | Builds the 1.21.1 pack from the 1.21.1 jar, reusing 26.3 output where safe (run `gen_op.py` first) |
 | `tools/check_pack.py` | Scope and format checks for the built pack |
 
