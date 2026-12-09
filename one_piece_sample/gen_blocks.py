@@ -1027,6 +1027,85 @@ def moon(phase):
 
 # ---------------------------------------------------------------- the list
 
+# ---------------------------------------------------------------- 26.4 calcite, ice and soulshale
+
+CALC, CALC_LO, CALC_HI = rgb("d9dbd7"), rgb("a1a29f"), rgb("eef0ec")  # the pack's own calcite
+PICE, PICE_LO, PICE_HI = rgb("80b5ff"), rgb("4f86e0"), rgb("cfe4ff")  # the pack's packed ice
+SOUL, SOUL_LO, SOUL_HI = rgb("1b5c58"), rgb("0b3a3c"), rgb("3f8a80")  # chiseled soulshale's teal
+
+
+def calcite_pillar(face):
+    """Fluted like vanilla's stripes on the side; a carved ring on the end."""
+    if face == "side":
+        a, s = canvas(fill=CALC_LO)  # plain grey grooves between the flutes
+        for x0 in range(3, 128, 32):  # four flutes; they run off the top and bottom, so the side tiles upward
+            f = panel(a, x0, -8, x0 + 26, 136, CALC_HI, r=10, hi=WHITE)
+            f.paint([(x0 + 17, -8), (x0 + 27, -8), (x0 + 27, 136), (x0 + 17, 136)], CALC, smooth=False)  # the round's shade
+            f.line([(x0 + 17, -4), (x0 + 17, 132)], 2.2, CALC_LO, taper=False)
+        return a.finish()
+    a, s = canvas(tile("calcite"))
+    panel(a, 8, 8, 120, 120, CALC, r=6, hi=CALC_HI)
+    a.shape(rr(30, 30, 98, 98, 8), CALC_LO).ink(4.5)
+    panel(a, 42, 42, 86, 86, CALC_HI, r=5, hi=WHITE)
+    return a.finish()
+
+
+def polished_calcite(face):
+    """A dressed slab on the pack's calcite; the slab side is the same slab cut in two."""
+    a, s = canvas(fill=CALC_LO)  # the joint between slabs, grey like the pack's smooth stone
+    r = random.Random(hash_of(face))
+    halves = ((5, 5, 123, 60), (5, 68, 123, 123)) if face == "slab_side" else ((5, 5, 123, 123),)
+    for x0, y0, x1, y1 in halves:
+        p = panel(a, x0, y0, x1, y1, rgb("e2e4e0"), r=6, hi=WHITE)
+        for _ in range(int((x1 - x0) * (y1 - y0) / 900)):  # faint calcite mottling
+            p.paint(disc(r.uniform(x0 + 8, x1 - 8), r.uniform(y0 + 8, y1 - 8), r.uniform(5, 10), n=10, ry=r.uniform(4, 7)), CALC)
+        p.line([(x0 + 14, y1 - 12), (x1 - 30, y1 - 12)], 2.2, CALC_LO)
+        p.gloss(x0 + 18, y0 + 14, 12, -.25, 3.2, WHITE, False)
+    return a.finish()
+
+
+def chiseled_packed_ice():
+    """A snowflake carved into a raised ice panel."""
+    a, s = canvas(tile("packed_ice"))
+    panel(a, 8, 8, 120, 120, rgb("93c0ff"), r=6, hi=PICE_HI)
+    arms = []
+    for k in range(6):
+        t = math.radians(90 + 60 * k)
+        c, n = math.cos(t), math.sin(t)
+        arms.append([(64 + 12 * c, 64 + 12 * n), (64 + 44 * c, 64 + 44 * n)])
+        for side in (-1, 1):
+            u = t + side * math.radians(42)
+            arms.append([(64 + 28 * c, 64 + 28 * n), (64 + 28 * c + 13 * math.cos(u), 64 + 28 * n + 13 * math.sin(u))])
+    for w, col in ((10, None), (4.6, PICE_LO)):
+        for pts in arms:
+            a.stroke(pts, w, col, taper=False, smooth=False)
+    a.shape(disc(64, 64, 13, n=6), PICE_LO).ink(4)
+    a.shape(disc(64, 64, 5.5, n=6), PICE_HI)
+    return a.finish()
+
+
+def chiseled_soulshale():
+    """Vanilla's carved face in a framed panel: a heavy brow, two sockets and a row of teeth."""
+    a, s = canvas(fill=SOUL)
+    r = random.Random(hash_of("chiseled_soulshale"))
+    for _ in range(14):
+        x, y = r.uniform(0, 128), r.uniform(0, 128)
+        s.paint(disc(x, y, r.uniform(5, 11), n=10, ry=r.uniform(4, 8)), SOUL_HI if r.random() < .4 else SOUL_LO, smooth=False)
+    trim(a, s, rgb("216860"), 10)
+    p = a.shape(rr(18, 18, 110, 110, 5), SOUL_LO)
+    p.ink(4.5)
+    panel(a, 26, 26, 102, 42, rgb("26746b"), r=3, hi=SOUL_HI)  # brow
+    for x in (34, 72):  # eye sockets, pupils lit like soul fire
+        a.shape(rr(x, 52, x + 22, 66, 4), rgb("06313f")).ink(3.6)
+        a.shape(disc(x + 11, 59, 3.2, n=8), rgb("7ae8d8"))
+    m = a.shape(rr(34, 78, 94, 98, 4), rgb("06313f"))
+    m.ink(3.6)
+    for x in range(40, 92, 10):  # teeth
+        a.shape(rr(x, 79, x + 7, 89, 2), rgb("2f8a80")).ink(2.6)
+    p.hatch(24, 96, -.9, 12, 3, gap=5)  # shadow under the brow side of the panel
+    return a.finish()
+
+
 def build():
     items = {}
     for w in WOODS:
@@ -1052,6 +1131,9 @@ def build():
         "observer_front": lambda: observer("front"), "observer_back": lambda: observer("back"), "observer_back_on": lambda: observer("back_on"),
         "observer_side": lambda: observer("side"), "observer_top": lambda: observer("top"),
         "note_block": note_block, "jukebox_side": lambda: jukebox("side"), "jukebox_top": lambda: jukebox("top"), "jukebox_bottom": lambda: jukebox("bottom"),
+        "calcite_pillar_side": lambda: calcite_pillar("side"), "calcite_pillar_top": lambda: calcite_pillar("top"),
+        "polished_calcite": lambda: polished_calcite("full"), "polished_calcite_slab_side": lambda: polished_calcite("slab_side"),
+        "chiseled_packed_ice": chiseled_packed_ice, "chiseled_soulshale": chiseled_soulshale,
         "barrel_side": lambda: barrel("side"), "barrel_top": lambda: barrel("top"), "barrel_top_open": lambda: barrel("top_open"), "barrel_bottom": lambda: barrel("bottom"),
         "loom_front": lambda: loom("front"), "loom_side": lambda: loom("side"), "loom_top": lambda: loom("top"), "loom_bottom": lambda: loom("bottom"),
         "cartography_table_side1": lambda: cartography("side1"), "cartography_table_side2": lambda: cartography("side2"),
