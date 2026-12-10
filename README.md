@@ -3,8 +3,8 @@
 Free resource packs for **Minecraft Java Edition** (not Bedrock, phones or consoles).
 
 <p>
-<img src="one_piece_sample/items_drawn_preview.png" height="280" alt="One Piece style items">
-<img src="preview_grass.png" height="280" alt="Photoreal-256 grass block">
+<img src="one_piece_sample/items_drawn_preview.png" height="160" alt="One Piece style items">
+<img src="preview_grass.png" height="160" alt="Photoreal-256 grass block">
 </p>
 
 ## Get a pack
