@@ -1,27 +1,48 @@
 # Minecraft texture packs
 
-Three Java Edition resource packs, each built entirely by Python generators in this repo.
-Everything is seeded, so a rebuild gives the same pack byte for byte.
+Free resource packs for **Minecraft Java Edition** (not Bedrock, phones or consoles).
 
-| Pack | Style | Minecraft | Download |
+<p>
+<img src="one_piece_sample/items_drawn_preview.png" height="280" alt="One Piece style items">
+<img src="preview_grass.png" height="280" alt="Photoreal-256 grass block">
+</p>
+
+## Get a pack
+
+| Pack | Look | For Minecraft | Download |
 |---|---|---|---|
-| **Photoreal-256** | Procedural, physically plausible materials at 256 px; all 1,302 block textures | 26.3 (formats 75 to 97, also covers 1.21.11 names) | `Photoreal-256.zip` |
-| **One Piece style, full** | Hand-drawn items, doors, machines, HUD icons and moon at 128 px; the rest ink-filtered | 26.4 (format 104) | `OnePiece-Style-Full-128.zip` |
-| **One Piece style, 1.21.1** | The same art rebuilt for the older texture layout, toned down | 1.21 / 1.21.1 (format 34) | `OnePiece-Style-Full-128-1.21.1.zip` |
-| **Anime sample** | Flat cel-shaded colour with coloured ink lines; 21 block textures | 26.3 (format 97; a rebuild now targets 26.4, format 104, through `gen_anime.py`) | `Anime-Sample-128.zip` |
+| **One Piece style** | Hand-drawn cartoon art with ink outlines | **26.4** | [OnePiece-Style-Full-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128.zip) (18 MB) |
+| **One Piece style, 1.21.1** | The same art in softer colours; fine with NeoForge modpacks | **1.21 / 1.21.1** | [OnePiece-Style-Full-128-1.21.1.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128-1.21.1.zip) (14 MB) |
+| **Photoreal-256** | Realistic stone, wood, grass and ores at 256 px | **1.21.11 to 26.3** | [Photoreal-256.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/download/v1.0/Photoreal-256.zip) (112 MB) |
+| **Anime sample** | Flat cel-shaded colour, only 21 blocks | **26.3** | [Anime-Sample-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/download/v1.0/Anime-Sample-128.zip) (0.2 MB) |
 
-The built zips are on the [Releases page](../../releases). Drop one into `.minecraft/resourcepacks/`
-and enable it under Options, Resource Packs.
+Your Minecraft version is shown in the bottom left of the title screen.
+
+### Install
+
+1. Click the download for your version. You get a `.zip` file; **don't unzip it**.
+2. In Minecraft go to **Options > Resource Packs > Open Pack Folder**.
+3. Drop the zip into the folder that opens.
+4. Back in Minecraft, click the pack in the left list so it moves to the right, then **Done**.
+
+Older builds and change notes are on the [Releases page](https://github.com/TheTriumphantFox/minecraft-textures/releases).
+
+These are unofficial fan packs. Not affiliated with Mojang or Microsoft, or with Eiichiro Oda,
+Shueisha or Toei Animation.
+
+---
+
+# Building the packs yourself
+
+Every pack is built entirely by Python generators in this repo. Everything is seeded, so a
+rebuild gives the same pack byte for byte.
 
 **Not in git:** the built `pack/` folders, the zips, review contact sheets and anything copied
 straight out of Mojang's client jar. The generators read the vanilla jar from
 `~/Projects/minecraft-reference/<version>/client.jar` (download it from Mojang's version manifest;
 `jar_urls.json` has two of the URLs).
 
-These are unofficial fan packs. Not affiliated with Mojang or Microsoft, or with Eiichiro Oda,
-Shueisha or Toei Animation.
-
-Status: none of the packs has been confirmed in-game yet. They pass the 26.3 client's own
+Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes the client's own
 `pack.mcmeta` parser and the checks in `tools/` and `one_piece_sample/tools/`.
 
 ## One Piece style pack (`one_piece_sample/`)
