@@ -63,8 +63,8 @@ Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes t
 Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`, `gen_blocks_more.py --install`,
 `gen_mobs.py`, `gen_crew.py`, then `gen_op.py`, then `gen_op_1211.py`.
 
-Still filtered rather than drawn: paintings, plants, coral, particles, effect icons, mobs other than
-cow and chicken, machines whose models use exact texture regions (hopper, cauldron, brewing stand and
+Still filtered rather than drawn: paintings, plants, coral, particles, effect icons, most mobs
+(drawn so far: cow, chicken, villagers, pillager and vindicator), machines whose models use exact texture regions (hopper, cauldron, brewing stand and
 similar) and rare technical blocks.
 
 ## Anime sample (`anime_sample/`)
