@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import op_families as fam
 from gen_items import CLEAR, INK, WHITE, Art, Shape, curve, dark, disc, grey, path, rgb, ribbon, sparkle, sym
 
 HERE = Path(__file__).resolve().parent
@@ -37,6 +38,12 @@ def light(c, f=.4):
 
 def tile(name):
     return Image.open(TILES / f"{name}.png").convert("RGBA").crop((0, 0, 128, 128))
+
+
+def rough_stone():
+    """The grey rock under the blast furnace, observer and crafter. It was the smooth_stone tile until that became one
+    framed slab (gen_blocks_more.py), whose border would show around their own."""
+    return fam.render("smooth_stone", "stone_canvas").convert("RGBA")
 
 
 def tone(name):
@@ -309,7 +316,7 @@ def furnace(face):
 
 
 def blast_furnace(face, lit=0.0):
-    base = tile("smooth_stone")
+    base = rough_stone()
     a, s = canvas(base)
     dk, plate = rgb("4a4e58"), rgb("7a7e88")
     trim(a, s, dk, 11)
@@ -538,7 +545,7 @@ def tnt(face):
 
 def observer(face):
     dk, mid = rgb("4a4a54"), rgb("8d8a92")
-    a, s = canvas(tile("smooth_stone"))
+    a, s = canvas(rough_stone())
     trim(a, s, mid, 7)
     if face == "front":
         brow = panel(a, 12, 24, 116, 44, rgb("34343c"), r=3, hi=rgb("6a6a76"))
@@ -817,7 +824,7 @@ def piston(face):
 
 
 def crafter(face, state=""):
-    a, s = canvas(tile("smooth_stone"))
+    a, s = canvas(rough_stone())
     trim(a, s, rgb("8d8a92"), 8)
     lit = rgb("ff3a2a")
     if face == "bottom":

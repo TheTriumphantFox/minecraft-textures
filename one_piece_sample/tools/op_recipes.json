@@ -1876,7 +1876,7 @@
 "match"
 ],
 "end_stone_bricks": [
-"rock",
+"bricks",
 "match"
 ],
 "exposed_chiseled_copper": [
@@ -4732,7 +4732,7 @@
 "remaster"
 ],
 "terracotta": [
-"bricks",
+"terracotta",
 "match"
 ],
 "test_block_accept": [

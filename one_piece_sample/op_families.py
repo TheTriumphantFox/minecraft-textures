@@ -274,6 +274,10 @@ def bedrock(seed):
     return finish(im)
 
 
+# Leaves whose vanilla median lands on the wrong colour: yellow poplar is yellow and brown pixels, which average to
+# the orange poplar's orange.
+LEAF_BASE = {"yellow_poplar_leaves": "ffc526"}
+
 OWN = {"bedrock": bedrock}  # blocks with a recipe of their own, ahead of the family table
 
 
@@ -297,6 +301,8 @@ def render(name, recipe, seed=None):
         if name in TINTED:  # the game tints these, so they stay greyscale like oak_leaves
             mid, hi, lo, ink = grey(226), grey(255), grey(175), (28, 28, 28)
         else:
+            if name in LEAF_BASE:
+                p = {**p, "base": rgb(LEAF_BASE[name]), "hi": mix(rgb(LEAF_BASE[name]), (255, 255, 255), .45), "lo": set_value(rgb(LEAF_BASE[name]), .74)}
             mid, hi, lo, ink = p["base"], p["hi"], p["lo"], p["ink"]
         return quiet_seam(gp.leaves(seed, mid, hi, lo, flowers=(name == "flowering_azalea_leaves"), ink=ink))
     if recipe == "stone_canvas":

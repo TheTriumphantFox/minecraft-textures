@@ -390,8 +390,49 @@ def cherry_log_top():
     return log_top(297, rgb("5a2b37"), rgb("ffc0bf"), rgb("f2a0a6"))
 
 
-def leaves(seed, mid, hi, lo, flowers=False, ink=INK):
-    """A puffy cloud of foliage, with ink arcs left where one puff overlaps the next."""
+LEAF_OPEN = .21  # share of a leaf texture you can see through; vanilla's run from .16 to .44
+LEAF_HOLES = 7
+
+
+def hollows(spots, n):
+    """The n points furthest from every puff and from each other, measured round the tile's edges."""
+    g = (np.arange(64) + .5) * C / 64
+    xx, yy = np.meshgrid(g, g)
+    gap = lambda x, y: np.hypot((xx - x + C / 2) % C - C / 2, (yy - y + C / 2) % C - C / 2)
+    dist = np.min([gap(x, y) for x, y in spots], 0)
+    out = []
+    for _ in range(n):
+        j, i = np.unravel_index(int(dist.argmax()), dist.shape)
+        out.append((g[i], g[j]))
+        dist = np.minimum(dist, gap(g[i], g[j]))
+    return out
+
+
+def cusped(rng, x, y, r):
+    """The shape left between round things: three or four points joined by sides that curve inward."""
+    n, rot = rng.choice((3, 4, 4)), rng.uniform(0, math.tau)
+    tips = [(x + math.cos(rot + math.tau * i / n) * r * q, y + math.sin(rot + math.tau * i / n) * r * q)
+            for i in range(n) for q in (rng.uniform(1.25, 1.75),)]
+    pts = []
+    for (ax, ay), (bx, by) in zip(tips, tips[1:] + tips[:1]):
+        mx, my = x + ((ax + bx) / 2 - x) * .62, y + ((ay + by) / 2 - y) * .62  # the side's control point, pulled in
+        pts += [((1 - t) ** 2 * ax + 2 * t * (1 - t) * mx + t * t * bx, (1 - t) ** 2 * ay + 2 * t * (1 - t) * my + t * t * by)
+                for t in np.linspace(0, 1, 10)[:-1]]
+    return pts
+
+
+def leaves(seed, mid, hi, lo, flowers=False, ink=INK, open_share=LEAF_OPEN):
+    """A puffy cloud of foliage with ragged, ink-ringed gaps where the puffs meet. The gaps widen in small steps until
+    they reach open_share, so every tree is equally open whatever its seed."""
+    for step in range(24):
+        im = _leaves(seed, mid, hi, lo, flowers, ink, C * (.07 + .005 * step))
+        if (np.asarray(im)[..., 3] == 0).mean() >= open_share:
+            break
+    return im
+
+
+def _leaves(seed, mid, hi, lo, flowers, ink, hole):
+    """One canopy, with ink arcs left where one puff overlaps the next and gaps of about `hole` radius."""
     rng = random.Random(seed)
     im = Image.new("RGBA", (C, C), lo + (255,))
     d = ImageDraw.Draw(im)
@@ -412,19 +453,20 @@ def leaves(seed, mid, hi, lo, flowers=False, ink=INK):
         a0 = rng.uniform(.2, 1.2)
         brush(d, [(x + math.cos(a0 + t * 1.5) * r * .72, y + math.sin(a0 + t * 1.5) * r * .72) for t in np.linspace(0, 1, 9)],
               THIN, ink)
+    gaps = [cusped(rng, x, y, hole * rng.uniform(.8, 1.2)) for x, y in hollows(spots, LEAF_HOLES)]
+    for pts in gaps:
+        stroke(d, pts + [pts[0]], ink, int(THICK))
+    for pts in gaps:  # the colour under a gap is what "fast" leaves show
+        for dx, dy in offsets():
+            d.polygon([(px + dx, py + dy) for px, py in pts], fill=lo + (0,))
     if flowers:
-        for _ in range(5):
-            x, y, s = rng.uniform(0, C), rng.uniform(0, C), C * rng.uniform(.03, .038)
+        for x, y in rng.sample(spots, 6):  # on the puffs, so none hangs in a gap
+            x, y, s = x + C * rng.uniform(-.05, .05), y + C * rng.uniform(-.05, .05), C * rng.uniform(.03, .038)
             a0 = rng.uniform(0, math.tau)
             for k in range(5):
                 a = a0 + math.tau * k / 5
                 inked(d, circle(x + math.cos(a) * s, y + math.sin(a) * s, s * .7, 10), (255, 244, 247, 255), THIN, ink)
             poly(d, circle(x, y, s * .4, 10), rgb("f02d6e") + (255,))
-    for _ in range(4):  # a few small gaps, so the block keeps a cutout edge
-        x, y = rng.uniform(0, C), rng.uniform(0, C)
-        pts = blob(rng, x, y, C * rng.uniform(.025, .04), rough=.2, n=6)
-        for dx, dy in offsets():
-            d.polygon([(px + dx, py + dy) for px, py in pts], fill=mid + (0,))
     return finish(im, cutout=True)
 
 
