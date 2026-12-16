@@ -20,7 +20,6 @@ lily_pad
 mangrove_leaves
 melon_stem
 oak_leaves
-pale_oak_leaves
 pink_petals_stem
 powder_snow
 pumpkin_stem

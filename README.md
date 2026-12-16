@@ -52,13 +52,14 @@ Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes t
 | `gen_onepiece.py` | The 21 pinned block samples and the block recipes the family route reuses |
 | `gen_items.py`, `gen_items_more.py` | Draw 830 of the 831 item sprites; `--install` writes `hand_mobs/item/` |
 | `gen_blocks.py` | Doors, trapdoors, full-cube machines, hearts, armor and food icons, the moon; `--install` writes `hand_mobs/` |
+| `gen_blocks_more.py` | 80 block textures the recipe table got wrong (polished stones, pillars, cracked bricks, farmland, cut copper, torches...) and the decorated pot patterns; `--install` writes `hand_mobs/` |
 | `gen_mobs.py` | The cow and chicken skins (reindeer cow, Chopper chicken) into `hand_mobs/entity/` |
 | `op_families.py`, `op_filter.py` | The palette-family routing table and the ink filter for everything not hand-drawn |
 | `gen_op.py` | Builds the full 26.4 pack: `pack/`, `op_routes.json`, `review/` and the zip |
-| `gen_op_1211.py` | Builds the 1.21.1 pack from the 1.21.1 jar, reusing 26.3 output where safe (run `gen_op.py` first) |
+| `gen_op_1211.py` | Builds the 1.21.1 pack from the 1.21.1 jar, reusing 26.4 output where safe (run `gen_op.py` first) |
 | `tools/check_pack.py` | Scope and format checks for the built pack |
 
-Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`,
+Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`, `gen_blocks_more.py --install`,
 `gen_mobs.py`, then `gen_op.py`, then `gen_op_1211.py`.
 
 Still filtered rather than drawn: paintings, plants, coral, particles, effect icons, mobs other than
