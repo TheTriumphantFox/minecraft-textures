@@ -94,6 +94,11 @@ def main():
             src = HERE / "hand_mobs" / f"{rel}.png"
             if not src.exists() or src.read_bytes() != p.read_bytes():
                 hand_bad.append(rel)
+            hm = Path(f"{src}.mcmeta")  # its own metadata if it has any, or else vanilla's
+            want_meta = hm.read_bytes() if hm.exists() else z.read(jar_name + ".mcmeta") if jar_name + ".mcmeta" in names else None
+            got = Path(f"{p}.mcmeta")
+            if (got.read_bytes() if got.exists() else None) != want_meta:
+                bad_meta.append(rel + " hand")
             continue
         van_im = Image.open(io.BytesIO(z.read(jar_name))).convert("RGBA")
         out_im = Image.open(p).convert("RGBA")

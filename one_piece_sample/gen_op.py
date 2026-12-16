@@ -157,6 +157,10 @@ def write_meta(z, rel):
     size, which counts pixels and so scales with the art. gui scaling blocks (nine_slice, stretch,
     tile) are left alone: those sizes are logical, not pixels."""
     name = PREFIX + rel + ".png.mcmeta"
+    hand = HAND_MOBS / f"{rel}.png.mcmeta"
+    if hand.exists():  # gen_crew.py's villagers: the hat setting belongs to the drawn character
+        (TEX / f"{rel}.png.mcmeta").write_bytes(hand.read_bytes())
+        return
     d = json.loads(z.read(name))
     an = d.get("animation") or {}
     if "width" in an or "height" in an:
@@ -400,7 +404,7 @@ def main():
 
         jar_names = set(z.namelist())
         for b in names:
-            if PREFIX + b + ".png.mcmeta" in jar_names:
+            if PREFIX + b + ".png.mcmeta" in jar_names or (HAND_MOBS / f"{b}.png.mcmeta").exists():
                 write_meta(z, b)
 
         (TEX / "colormap").mkdir(parents=True, exist_ok=True)
