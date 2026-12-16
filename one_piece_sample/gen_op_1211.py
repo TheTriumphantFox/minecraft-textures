@@ -81,6 +81,8 @@ def fits(rel, drawn, vanilla):
     exactly vanilla times the category scale. HUD icons were drawn at 8x, not gui's 4x; the game
     stretches a gui sprite to its slot, so any whole multiple of the vanilla size works."""
     cat = rel.split("/")[0]
+    if rel.startswith("entity/villager/") or rel in ("entity/illager/pillager", "entity/illager/vindicator"):  # gen_crew.py's; same boxes in 1.21.1
+        return drawn[0] == drawn[1] and vanilla == (64, 64)
     if rel.startswith("entity/decorated_pot/"):  # drawn at 8x; the model stretches any square picture over a side
         return drawn[0] == drawn[1] and vanilla[0] == vanilla[1]
     if cat in ("block", "item"):
@@ -193,7 +195,7 @@ def main():
                 pass
         jar_names = set(z.namelist())
         for rel in routes:
-            if PREFIX + rel + ".png.mcmeta" in jar_names:
+            if PREFIX + rel + ".png.mcmeta" in jar_names or (op.HAND_MOBS / f"{rel}.png.mcmeta").exists():
                 op.write_meta(z, rel)
 
     shutil.copytree(SRC / "colormap", TEX / "colormap")
