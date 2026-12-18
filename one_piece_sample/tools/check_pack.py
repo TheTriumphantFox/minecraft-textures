@@ -221,8 +221,14 @@ def main():
 
     if only is None:
         extra = []
+        modelled = set()  # textures the pack's own model files point at (gen_treasure.py's Gomu Gomu no Mi)
+        for m in (TEX.parent / "models").rglob("*.json"):
+            for t in json.loads(m.read_text()).get("textures", {}).values():
+                modelled.add(t.split(":")[-1])
         for p in TEX.rglob("*.png"):
             rel = str(p.relative_to(TEX))[:-4]
+            if rel in modelled:
+                continue
             if not rel.startswith("colormap/") and (PREFIX + rel + ".png" not in names or not in_scope(rel)):
                 extra.append(rel)
         check("no texture outside the scope", not extra, f"{len(extra)} {extra[:6]}")

@@ -2,7 +2,10 @@
 *.zip
 pack/
 pack_*/
+# local copies of the zips kept before each rebuild, for hash diffs and undo
+archive-op-*/
 one_piece_sample/hand_mobs/
+one_piece_sample/hand_text/
 
 # Python
 __pycache__/
