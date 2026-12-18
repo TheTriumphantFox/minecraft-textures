@@ -11,7 +11,7 @@ Free resource packs for **Minecraft Java Edition** (not Bedrock, phones or conso
 
 | Pack | Look | For Minecraft | Download |
 |---|---|---|---|
-| **One Piece style** | Hand-drawn cartoon art with ink outlines | **26.4** | [OnePiece-Style-Full-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128.zip) (18 MB) |
+| **One Piece style** | Hand-drawn cartoon art with ink outlines | **26.4** | [OnePiece-Style-Full-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128.zip) (19 MB) |
 | **One Piece style, 1.21.1** | The same art in softer colours; fine with NeoForge modpacks | **1.21 / 1.21.1** | [OnePiece-Style-Full-128-1.21.1.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128-1.21.1.zip) (14 MB) |
 | **Photoreal-256** | Realistic stone, wood, grass and ores at 256 px | **1.21.11 to 26.3** | [Photoreal-256.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/download/v1.0/Photoreal-256.zip) (112 MB) |
 | **Anime sample** | Flat cel-shaded colour, only 21 blocks | **26.3** | [Anime-Sample-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/download/v1.0/Anime-Sample-128.zip) (0.2 MB) |
@@ -55,16 +55,35 @@ Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes t
 | `gen_blocks_more.py` | 80 block textures the recipe table got wrong (polished stones, pillars, cracked bricks, farmland, cut copper, torches...) and the decorated pot patterns; `--install` writes `hand_mobs/` |
 | `gen_mobs.py` | The cow and chicken skins (reindeer cow, Chopper chicken) into `hand_mobs/entity/` |
 | `gen_crew.py` | Villagers with a job as One Piece characters, pillagers and vindicators as Marines, into `hand_mobs/entity/`; needs the Noto Sans and Noto Serif CJK fonts |
+| `gen_monsters.py` | Mobs recast from the series into `hand_mobs/entity/`: Thriller Bark zombies (zombie, husk, frostbite, zombie villager), fish-man drowned, Pacifista iron golem (its damage stages tear the clothes to show metal), Sea King guardians, Admiral Kizaru evoker, Matsuge camel (26.4 only: 1.21.1 paints the saddle into the camel's own sheet) |
+| `gen_paintings.py` (with `op_faces.py`) | Every painting as One Piece: ten Wanted posters, eight small icons, 33 scenes, drawn at 8x into `hand_mobs/painting/` (`--install`) |
+| `gen_flags.py` | The eight symbol banner and shield patterns as Jolly Rogers (one-colour grey masks the game dyes) into `hand_mobs/entity/` (`--install`) |
+| `gen_treasure.py` | Items and archaeology from the series: emerald as Beri notes, compass and recovery compass as the Log Pose and Eternal Pose (all 64 frames), maps as sea charts, chorus fruit as the Mera Mera no Mi, name tag as a vivre card, the enchanted golden apple as the Gomu Gomu no Mi (its own texture and model, under `hand_text/`), the 23 sherds and their pot sides as One Piece motifs, and the Jolly Roger banner pattern items; runs after the item, block and flag scripts because it overwrites some of their files |
+| `gen_story.py` | Tier 4: the Going Merry, Marine boat and barrel raft (with chests, and their icons), story blocks (mikan on flowering azalea, the sake mark on barrel lids, Jolly Roger pumpkins, Shandora's golden bell, Sabaody resin bubbles on mangrove logs), the ender dragon as Kaido's dragon form, the dolphin as Laboon, and the rename-to-reveal items below (26.4 only, under `hand_text/26.4/`) |
+| `gen_words.py` | Lang names for what was redrawn (paintings, flags, recast mobs and their spawn eggs, tier 2 items and sherds) and the title-screen splashes (vanilla's plus ours), into `hand_text/<version>/` |
+| `op_canvas.py` | The shared drawing kit for paintings and flags: ink-and-cel shapes on any canvas size, sky, sea, clouds, ships |
 | `op_families.py`, `op_filter.py` | The palette-family routing table and the ink filter for everything not hand-drawn |
 | `gen_op.py` | Builds the full 26.4 pack: `pack/`, `op_routes.json`, `review/` and the zip |
 | `gen_op_1211.py` | Builds the 1.21.1 pack from the 1.21.1 jar, reusing 26.4 output where safe (run `gen_op.py` first) |
 | `tools/check_pack.py` | Scope and format checks for the built pack |
 
 Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`, `gen_blocks_more.py --install`,
-`gen_mobs.py`, `gen_crew.py`, then `gen_op.py`, then `gen_op_1211.py`.
+`gen_mobs.py`, `gen_crew.py`, `gen_monsters.py`, `gen_paintings.py --install`, `gen_flags.py --install`, `gen_treasure.py`, `gen_story.py`, `gen_words.py`, then `gen_op.py`, then `gen_op_1211.py`.
 
-Still filtered rather than drawn: paintings, plants, coral, particles, effect icons, most mobs
-(drawn so far: cow, chicken, villagers, pillager and vindicator), machines whose models use exact texture regions (hopper, cauldron, brewing stand and
+### Rename to reveal (26.4 zip only)
+Name an item in an anvil, exactly as written here (capitals count), and it shows something else in the hand and the inventory:
+
+| Item | Name | Shows |
+|---|---|---|
+| any sword | `Wado Ichimonji`, `Sandai Kitetsu`, `Shusui` or `Enma` | that katana |
+| mace | `Kanabo` | Kaido's club |
+| bow | `Kabuto` | Usopp's slingshot, with its own draw stages |
+| leather helmet | `Straw Hat` | the straw hat (worn on the head it stays a leather helmet: worn armour can't follow a name) |
+
+The 1.21.1 zip can't do this: its item models can't look at a name.
+
+Still filtered rather than drawn: plants, coral, particles, effect icons, most mobs
+(drawn so far: cow, chicken, villagers, pillager, vindicator, evoker, the zombie family, drowned, iron golem, guardians, camel, dolphin and ender dragon), machines whose models use exact texture regions (hopper, cauldron, brewing stand and
 similar) and rare technical blocks.
 
 ## Anime sample (`anime_sample/`)

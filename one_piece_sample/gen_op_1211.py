@@ -54,9 +54,23 @@ SKY = {"environment/sun", "environment/moon_phases"}
 # temperate Chopper fits as it is. Its CowModel is 26.3's CowModel without the snout box, on a 64x32
 # sheet: the top half of the temperate reindeer, with the snout's front face painted onto the face.
 MOBS = {"entity/chicken": "entity/chicken/chicken_temperate", "entity/cow/cow": "entity/cow/cow_temperate"}
-# drawn blocks that had another name in 1.21.1
+# drawn textures that had another name in 1.21.1
 RENAMED = {"block/chain": "block/iron_chain", "block/purpur_pillar": "block/purpur_pillar_side",
-           "block/quartz_pillar": "block/quartz_pillar_side"}
+           "block/quartz_pillar": "block/quartz_pillar_side",
+           "entity/guardian": "entity/guardian/guardian", "entity/guardian_elder": "entity/guardian/guardian_elder",
+           "entity/dolphin": "entity/dolphin/dolphin"}
+# gen_monsters.py's and gen_story.py's mobs whose vanilla sheet has the same size and the same filled pixels in 1.21.1 as in 26.4,
+# so the same boxes read the same places. The camel is not here: 1.21.1 paints its saddle and reins into
+# camel.png (948 more pixels), which 26.4 moved to a file of their own. 1.21.1's babies use the adult sheets.
+SAME_BOXES = {"entity/zombie/zombie", "entity/zombie/husk", "entity/zombie/drowned", "entity/zombie/drowned_outer_layer",
+              "entity/zombie_villager/zombie_villager", "entity/illager/evoker", "entity/iron_golem/iron_golem",
+              "entity/iron_golem/iron_golem_crackiness_low", "entity/iron_golem/iron_golem_crackiness_medium",
+              "entity/iron_golem/iron_golem_crackiness_high",
+              "entity/guardian", "entity/guardian_elder",
+              # gen_story.py's (tier 4): Laboon, Kaido and his eyes, the golden bell, the three ships with and without chests
+              "entity/dolphin", "entity/enderdragon/dragon", "entity/enderdragon/dragon_eyes", "entity/bell/bell_body",
+              "entity/boat/oak", "entity/boat/dark_oak", "entity/boat/bamboo",
+              "entity/chest_boat/oak", "entity/chest_boat/dark_oak", "entity/chest_boat/bamboo"}
 SNOUT = (2, 34, 6, 3)  # the 26.3 snout's north face, in vanilla px
 SNOUT_AT = (7, 11)  # where that sits on the head's north face, (6, 6) + snout offset (1, 5)
 # the whole pack is toned down from the 26.4 colours: saturation and brightness scaled in HSV.
@@ -82,6 +96,12 @@ def fits(rel, drawn, vanilla):
     stretches a gui sprite to its slot, so any whole multiple of the vanilla size works."""
     cat = rel.split("/")[0]
     if rel.startswith("entity/villager/") or rel in ("entity/illager/pillager", "entity/illager/vindicator"):  # gen_crew.py's; same boxes in 1.21.1
+        return drawn[0] == drawn[1] and vanilla == (64, 64)
+    if rel in SAME_BOXES:  # drawn at 8x (Kaido at 4x): any whole multiple of the vanilla sheet, same shape
+        return drawn[0] % vanilla[0] == 0 and drawn[0] * vanilla[1] == drawn[1] * vanilla[0]
+    if rel.startswith("painting/"):  # gen_paintings.py's, drawn at 8x; the frame stretches any picture of its shape
+        return drawn[0] * vanilla[1] == drawn[1] * vanilla[0] and drawn[0] % vanilla[0] == 0
+    if rel.startswith(("entity/banner/", "entity/shield/")):  # gen_flags.py's masks, 8x of the same 64 x 64 layout
         return drawn[0] == drawn[1] and vanilla == (64, 64)
     if rel.startswith("entity/decorated_pot/"):  # drawn at 8x; the model stretches any square picture over a side
         return drawn[0] == drawn[1] and vanilla[0] == vanilla[1]
@@ -199,6 +219,8 @@ def main():
                 op.write_meta(z, rel)
 
     shutil.copytree(SRC / "colormap", TEX / "colormap")
+    # words, and gen_treasure.py's extra texture and model; before the toning, so that texture is toned like the rest
+    op.copy_words(HERE / "hand_text" / "1.21.1", PACK / "assets/minecraft")
     with multiprocessing.Pool(op.pool_jobs(op.JOBS)) as pool:
         for _ in pool.imap_unordered(tone_down, sorted(TEX.rglob("*.png")), chunksize=16):
             pass

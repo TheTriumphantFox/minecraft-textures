@@ -23,7 +23,9 @@ tools/check_pack.py, restated in in_scope() below.
 
 Nothing here is random across runs: every recipe and the filter is seeded from crc32(name), and
 the workers only ever write the texture they were given, so a re-render is byte-identical.
-Style only -- no characters, logos or art from the series.
+The art is One Piece style throughout; One Piece characters, symbols and places are fan art for personal use,
+drawn by the hand_mobs/ scripts (gen_mobs, gen_crew, gen_paintings, gen_flags). Words (lang names for what was
+redrawn, the splashes) come from hand_text/26.4/, written by gen_words.py and copied in as they are.
 """
 
 import argparse
@@ -365,6 +367,14 @@ def sheet(group, names):
 
 
 # ---------------------------------------------------------------- build
+def copy_words(src, dst):
+    """hand_text/<version>/ into the pack, byte for byte: gen_words.py's lang and splashes, gen_treasure.py's model and texture."""
+    for f in sorted(src.rglob("*")):
+        if f.is_file():
+            (dst / f.relative_to(src)).parent.mkdir(parents=True, exist_ok=True)
+            (dst / f.relative_to(src)).write_bytes(f.read_bytes())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="", help="comma separated cat/name textures to write")
@@ -414,6 +424,7 @@ def main():
             "pack": {"description": "One Piece style blocks and more (unofficial)",
                      "min_format": gp.FORMAT, "max_format": gp.FORMAT}}, indent=2) + "\n")
         Image.open(base / "block" / "oak_planks.png").save(PACK / "pack.png")
+        copy_words(HERE / "hand_text" / "26.4", PACK / "assets/minecraft")
 
         groups_all = dict(groups([n for n in names if n.startswith("block/")]), **groups2(names))
         for g in sorted(groups_all):
