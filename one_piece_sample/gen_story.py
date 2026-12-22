@@ -5,7 +5,7 @@ gen_story.py -- tier 4 of the One Piece plan, plus Laboon (hm: "go with tier 4 a
       any sword named Wado Ichimonji, Sandai Kitetsu, Shusui or Enma shows that katana; a mace named Kanabo shows
       Kaido's club; a bow named Kabuto shows Usopp's slingshot (with its own three draw stages); a leather helmet named
       Straw Hat shows the hat in the hand and the inventory (worn armour keeps the helmet: armour can't follow a name).
-      The names match exactly, capitals included.
+      The names match as written, all lowercase or all capitals ("Shusui", "shusui", "SHUSUI").
   * boats painted as ships (the model is fixed): oak as the Going Merry, dark oak as a Marine boat, the bamboo raft as
     a barrel raft; their chest versions and item icons too
   * story blocks that still read as themselves: flowering azalea leaves with mikan, the sake mark on the barrel lid,
@@ -135,7 +135,12 @@ def vanilla_json(rel):
 def by_name(base, cases):
     """Wrap an item's own model so it shows another when the item carries one of these custom names."""
     return {"model": {"type": "minecraft:select", "property": "minecraft:component", "component": "minecraft:custom_name",
-                      "cases": [{"when": name, "model": model} for name, model in cases], "fallback": base["model"]}}
+                      "cases": [{"when": spellings(name), "model": model} for name, model in cases], "fallback": base["model"]}}
+
+
+def spellings(name):
+    """The name as written, all lowercase and all capitals: the match is exact, so "shusui" would otherwise miss."""
+    return list(dict.fromkeys([name, name.lower(), name.upper()]))
 
 
 def renamed(model):

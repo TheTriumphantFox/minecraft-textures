@@ -1034,11 +1034,10 @@ def moon(phase):
 
 # ---------------------------------------------------------------- the list
 
-# ---------------------------------------------------------------- 26.4 calcite, ice and soulshale
+# ---------------------------------------------------------------- 26.4 calcite and ice
 
 CALC, CALC_LO, CALC_HI = rgb("d9dbd7"), rgb("a1a29f"), rgb("eef0ec")  # the pack's own calcite
 PICE, PICE_LO, PICE_HI = rgb("80b5ff"), rgb("4f86e0"), rgb("cfe4ff")  # the pack's packed ice
-SOUL, SOUL_LO, SOUL_HI = rgb("1b5c58"), rgb("0b3a3c"), rgb("3f8a80")  # chiseled soulshale's teal
 
 
 def calcite_pillar(face):
@@ -1091,28 +1090,6 @@ def chiseled_packed_ice():
     return a.finish()
 
 
-def chiseled_soulshale():
-    """Vanilla's carved face in a framed panel: a heavy brow, two sockets and a row of teeth."""
-    a, s = canvas(fill=SOUL)
-    r = random.Random(hash_of("chiseled_soulshale"))
-    for _ in range(14):
-        x, y = r.uniform(0, 128), r.uniform(0, 128)
-        s.paint(disc(x, y, r.uniform(5, 11), n=10, ry=r.uniform(4, 8)), SOUL_HI if r.random() < .4 else SOUL_LO, smooth=False)
-    trim(a, s, rgb("216860"), 10)
-    p = a.shape(rr(18, 18, 110, 110, 5), SOUL_LO)
-    p.ink(4.5)
-    panel(a, 26, 26, 102, 42, rgb("26746b"), r=3, hi=SOUL_HI)  # brow
-    for x in (34, 72):  # eye sockets, pupils lit like soul fire
-        a.shape(rr(x, 52, x + 22, 66, 4), rgb("06313f")).ink(3.6)
-        a.shape(disc(x + 11, 59, 3.2, n=8), rgb("7ae8d8"))
-    m = a.shape(rr(34, 78, 94, 98, 4), rgb("06313f"))
-    m.ink(3.6)
-    for x in range(40, 92, 10):  # teeth
-        a.shape(rr(x, 79, x + 7, 89, 2), rgb("2f8a80")).ink(2.6)
-    p.hatch(24, 96, -.9, 12, 3, gap=5)  # shadow under the brow side of the panel
-    return a.finish()
-
-
 def build():
     items = {}
     for w in WOODS:
@@ -1140,7 +1117,7 @@ def build():
         "note_block": note_block, "jukebox_side": lambda: jukebox("side"), "jukebox_top": lambda: jukebox("top"), "jukebox_bottom": lambda: jukebox("bottom"),
         "calcite_pillar_side": lambda: calcite_pillar("side"), "calcite_pillar_top": lambda: calcite_pillar("top"),
         "polished_calcite": lambda: polished_calcite("full"), "polished_calcite_slab_side": lambda: polished_calcite("slab_side"),
-        "chiseled_packed_ice": chiseled_packed_ice, "chiseled_soulshale": chiseled_soulshale,
+        "chiseled_packed_ice": chiseled_packed_ice,  # the other chiseled blocks: gen_blocks_chiseled.py
         "barrel_side": lambda: barrel("side"), "barrel_top": lambda: barrel("top"), "barrel_top_open": lambda: barrel("top_open"), "barrel_bottom": lambda: barrel("bottom"),
         "loom_front": lambda: loom("front"), "loom_side": lambda: loom("side"), "loom_top": lambda: loom("top"), "loom_bottom": lambda: loom("bottom"),
         "cartography_table_side1": lambda: cartography("side1"), "cartography_table_side2": lambda: cartography("side2"),

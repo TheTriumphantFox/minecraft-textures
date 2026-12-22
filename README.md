@@ -53,6 +53,7 @@ Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes t
 | `gen_items.py`, `gen_items_more.py` | Draw 830 of the 831 item sprites; `--install` writes `hand_mobs/item/` |
 | `gen_blocks.py` | Doors, trapdoors, full-cube machines, hearts, armor and food icons, the moon; `--install` writes `hand_mobs/` |
 | `gen_blocks_more.py` | 80 block textures the recipe table got wrong (polished stones, pillars, cracked bricks, farmland, cut copper, torches...) and the decorated pot patterns; `--install` writes `hand_mobs/` |
+| `gen_blocks_chiseled.py` | The chiseled blocks, each carved with a One Piece motif (ship's helm, Poneglyph, Alabasta's falcon and jackal, Franky's star, the Marine gull...), and the chiseled bookshelf; `--install` writes `hand_mobs/` |
 | `gen_mobs.py` | The cow and chicken skins (reindeer cow, Chopper chicken) into `hand_mobs/entity/` |
 | `gen_crew.py` | Villagers with a job as One Piece characters, pillagers and vindicators as Marines, into `hand_mobs/entity/`; needs the Noto Sans and Noto Serif CJK fonts |
 | `gen_monsters.py` | Mobs recast from the series into `hand_mobs/entity/`: Thriller Bark zombies (zombie, husk, frostbite, zombie villager), fish-man drowned, Pacifista iron golem (its damage stages tear the clothes to show metal), Sea King guardians, Admiral Kizaru evoker, Matsuge camel (26.4 only: 1.21.1 paints the saddle into the camel's own sheet) |
@@ -67,11 +68,11 @@ Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes t
 | `gen_op_1211.py` | Builds the 1.21.1 pack from the 1.21.1 jar, reusing 26.4 output where safe (run `gen_op.py` first) |
 | `tools/check_pack.py` | Scope and format checks for the built pack |
 
-Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`, `gen_blocks_more.py --install`,
+Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`, `gen_blocks_more.py --install`, `gen_blocks_chiseled.py --install`,
 `gen_mobs.py`, `gen_crew.py`, `gen_monsters.py`, `gen_paintings.py --install`, `gen_flags.py --install`, `gen_treasure.py`, `gen_story.py`, `gen_words.py`, then `gen_op.py`, then `gen_op_1211.py`.
 
 ### Rename to reveal (26.4 zip only)
-Name an item in an anvil, exactly as written here (capitals count), and it shows something else in the hand and the inventory:
+Name an item in an anvil as written here (all lowercase or all capitals work too; other mixes don't), and it shows something else in the hand and the inventory:
 
 | Item | Name | Shows |
 |---|---|---|
