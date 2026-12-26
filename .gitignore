@@ -1,5 +1,6 @@
 # Built packs: rebuilt by the generators, shipped as GitHub Release assets
 *.zip
+*.mcpack
 pack/
 pack_*/
 # local copies of the zips kept before each rebuild, for hash diffs and undo
