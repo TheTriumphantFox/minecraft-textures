@@ -2,6 +2,12 @@
 
 Free resource packs for **Minecraft Java Edition**. The One Piece style pack also comes for **Bedrock** (phones and Windows).
 
+**Download the One Piece pack:**
+- **[Bedrock, for phones and Windows](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128-Bedrock.mcpack)** (`.mcpack`, 20 MB)
+- **[Java 26.4](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128.zip)** (`.zip`, 19 MB)
+
+Other versions and packs are in the [table below](#get-a-pack).
+
 <p>
 <img src="one_piece_sample/items_drawn_preview.png" height="160" alt="One Piece style items">
 <img src="preview_grass.png" height="160" alt="Photoreal-256 grass block">
