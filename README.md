@@ -1,6 +1,6 @@
 # Minecraft texture packs
 
-Free resource packs for **Minecraft Java Edition** (not Bedrock, phones or consoles).
+Free resource packs for **Minecraft Java Edition**. The One Piece style pack also comes for **Bedrock** (phones and Windows).
 
 <p>
 <img src="one_piece_sample/items_drawn_preview.png" height="160" alt="One Piece style items">
@@ -13,12 +13,17 @@ Free resource packs for **Minecraft Java Edition** (not Bedrock, phones or conso
 |---|---|---|---|
 | **One Piece style** | Hand-drawn cartoon art with ink outlines | **26.4** | [OnePiece-Style-Full-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128.zip) (19 MB) |
 | **One Piece style, 1.21.1** | The same art in softer colours; fine with NeoForge modpacks | **1.21 / 1.21.1** | [OnePiece-Style-Full-128-1.21.1.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128-1.21.1.zip) (14 MB) |
+| **One Piece style, Bedrock** | The Java 26.4 pack converted for phones and Windows; new, not tried on every device yet | **Bedrock 1.26 or newer** | [OnePiece-Style-Full-128-Bedrock.mcpack](https://github.com/TheTriumphantFox/minecraft-textures/releases/latest/download/OnePiece-Style-Full-128-Bedrock.mcpack) (20 MB) |
 | **Photoreal-256** | Realistic stone, wood, grass and ores at 256 px | **1.21.11 to 26.3** | [Photoreal-256.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/download/v1.0/Photoreal-256.zip) (112 MB) |
 | **Anime sample** | Flat cel-shaded colour, only 21 blocks | **26.3** | [Anime-Sample-128.zip](https://github.com/TheTriumphantFox/minecraft-textures/releases/download/v1.0/Anime-Sample-128.zip) (0.2 MB) |
 
 Your Minecraft version is shown in the bottom left of the title screen.
 
 ### Install
+
+**Bedrock:** open the downloaded `.mcpack` and Minecraft imports it, then turn it on under **Settings > Global Resources**.
+
+**Java:**
 
 1. Click the download for your version. You get a `.zip` file; **don't unzip it**.
 2. In Minecraft go to **Options > Resource Packs > Open Pack Folder**.
@@ -66,10 +71,12 @@ Status: the One Piece 1.21.1 build has been checked in-game. Every pack passes t
 | `op_families.py`, `op_filter.py` | The palette-family routing table and the ink filter for everything not hand-drawn |
 | `gen_op.py` | Builds the full 26.4 pack: `pack/`, `op_routes.json`, `review/` and the zip |
 | `gen_op_1211.py` | Builds the 1.21.1 pack from the 1.21.1 jar, reusing 26.4 output where safe (run `gen_op.py` first) |
+| `gen_op_bedrock.py` | Builds the Bedrock pack (`pack_bedrock/`, `OnePiece-Style-Full-128-Bedrock.mcpack`) from the finished 26.4 zip; see [Bedrock](#bedrock) |
 | `tools/check_pack.py` | Scope and format checks for the built pack |
+| `tools/check_bedrock.py`, `tools/bedrock_preview.py` | The same for the Bedrock pack, and a preview that draws its mobs on Mojang's own Bedrock models |
 
 Build order: `gen_items.py --install`, `gen_items_more.py --install`, `gen_blocks.py --install`, `gen_blocks_more.py --install`, `gen_blocks_chiseled.py --install`,
-`gen_mobs.py`, `gen_crew.py`, `gen_monsters.py`, `gen_paintings.py --install`, `gen_flags.py --install`, `gen_treasure.py`, `gen_story.py`, `gen_words.py`, then `gen_op.py`, then `gen_op_1211.py`.
+`gen_mobs.py`, `gen_crew.py`, `gen_monsters.py`, `gen_paintings.py --install`, `gen_flags.py --install`, `gen_treasure.py`, `gen_story.py`, `gen_words.py`, then `gen_op.py`, then `gen_op_1211.py` and `gen_op_bedrock.py`.
 
 ### Rename to reveal (26.4 zip only)
 Name an item in an anvil as written here (all lowercase or all capitals work too; other mixes don't), and it shows something else in the hand and the inventory:
@@ -86,6 +93,19 @@ The 1.21.1 zip can't do this: its item models can't look at a name.
 Still filtered rather than drawn: plants, coral, particles, effect icons, most mobs
 (drawn so far: cow, chicken, villagers, pillager, vindicator, evoker, the zombie family, drowned, iron golem, guardians, camel, dolphin and ender dragon), machines whose models use exact texture regions (hopper, cauldron, brewing stand and
 similar) and rare technical blocks.
+
+### Bedrock
+
+`python3 gen_op_bedrock.py` (after `gen_op.py`, about 20 seconds) turns the finished Java pack into a Bedrock one, built against
+Bedrock 1.26.70. It needs `bedrock-samples-v1.26.70.3-full.zip` from
+[Mojang/bedrock-samples](https://github.com/Mojang/bedrock-samples/releases) in `~/Projects/minecraft-reference/bedrock-1.26.70/`.
+
+It has no hand-made name list. Mojang's Java and Bedrock pictures are compared pixel by pixel, which says where each of ours
+goes; `op_routes_bedrock.json` records the answer for every file. What Bedrock stores differently is composed from our own art
+(tint masks, dyed leather, potions, villager layers, mobs with other box layouts), and the rest goes through the ink filter.
+
+Not in it, because Bedrock has no way to do it from a resource pack: rename-to-reveal items, painting titles, and a separate
+picture for the enchanted golden apple. Menus and store pages, and small icons the ink would spoil, keep the game's own art.
 
 ## Anime sample (`anime_sample/`)
 
